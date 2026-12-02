@@ -1,7 +1,16 @@
 import pytest
 from src.sentiment.distilbert_analyzer import DistilBertSentimentAnalyzer, clean_text_for_transformer
 
+_DEFAULT_DB_AVAILABLE = DistilBertSentimentAnalyzer().is_loaded()
+_V1_DB_AVAILABLE = DistilBertSentimentAnalyzer(model_dir="models/distilbert/gfg_distilbert_sentiment").is_loaded()
 
+requires_distilbert = pytest.mark.skipif(
+    not _DEFAULT_DB_AVAILABLE,
+    reason="DistilBERT model artifacts not present locally in models/distilbert/",
+)
+
+
+@pytest.mark.unit
 def test_clean_text_for_transformer():
     assert clean_text_for_transformer(None) == ""
     assert clean_text_for_transformer("   ") == ""
@@ -9,6 +18,15 @@ def test_clean_text_for_transformer():
     assert clean_text_for_transformer("I love this service!") == "I love this service!"
 
 
+@pytest.mark.unit
+def test_distilbert_missing_artifacts_reported_cleanly(tmp_path):
+    analyzer = DistilBertSentimentAnalyzer(model_dir=str(tmp_path / "missing_distilbert"))
+    assert analyzer.artifacts_available() is False
+    assert analyzer.is_loaded() is False
+
+
+@requires_distilbert
+@pytest.mark.integration
 def test_distilbert_analyzer_loaded():
     analyzer = DistilBertSentimentAnalyzer()
     assert analyzer.is_loaded() is True
@@ -18,6 +36,8 @@ def test_distilbert_analyzer_loaded():
     assert analyzer.id2label[2] == "positive"
 
 
+@requires_distilbert
+@pytest.mark.integration
 def test_distilbert_v2_preferred_by_default():
     analyzer = DistilBertSentimentAnalyzer()
     assert analyzer.is_loaded() is True
@@ -25,6 +45,8 @@ def test_distilbert_v2_preferred_by_default():
     assert "gfg_distilbert_sentiment_v2" in analyzer.model_path
 
 
+@pytest.mark.skipif(not _V1_DB_AVAILABLE, reason="DistilBERT v1 artifacts not present locally")
+@pytest.mark.integration
 def test_distilbert_v1_explicit_loading():
     analyzer = DistilBertSentimentAnalyzer(model_dir="models/distilbert/gfg_distilbert_sentiment")
     assert analyzer.is_loaded() is True
@@ -35,6 +57,8 @@ def test_distilbert_v1_explicit_loading():
     assert analyzer.id2label[2] == "positive"
 
 
+@requires_distilbert
+@pytest.mark.integration
 def test_distilbert_predict_positive():
     analyzer = DistilBertSentimentAnalyzer()
     res = analyzer.predict("I absolutely love this product! Super fast delivery and amazing quality.")
@@ -44,6 +68,8 @@ def test_distilbert_predict_positive():
     assert 0.0 <= res["confidence"] <= 1.0
 
 
+@requires_distilbert
+@pytest.mark.integration
 def test_distilbert_predict_negative():
     analyzer = DistilBertSentimentAnalyzer()
     res = analyzer.predict("Tracking says order is delayed by 5 days. Terrible service and rude staff.")
@@ -53,6 +79,8 @@ def test_distilbert_predict_negative():
     assert 0.0 <= res["confidence"] <= 1.0
 
 
+@requires_distilbert
+@pytest.mark.integration
 def test_distilbert_predict_neutral():
     analyzer = DistilBertSentimentAnalyzer()
     res = analyzer.predict("What is the return window for this order?")
@@ -62,6 +90,8 @@ def test_distilbert_predict_neutral():
     assert 0.0 <= res["confidence"] <= 1.0
 
 
+@requires_distilbert
+@pytest.mark.integration
 def test_distilbert_predict_batch():
     analyzer = DistilBertSentimentAnalyzer()
     texts = [
@@ -80,12 +110,16 @@ def test_distilbert_predict_batch():
     assert 0.0 <= results[2]["confidence"] <= 1.0
 
 
+@requires_distilbert
+@pytest.mark.integration
 def test_distilbert_predict_batch_empty():
     analyzer = DistilBertSentimentAnalyzer()
     results = analyzer.predict_batch([])
     assert results == []
 
 
+@requires_distilbert
+@pytest.mark.integration
 def test_distilbert_edge_cases():
     analyzer = DistilBertSentimentAnalyzer()
     res_empty = analyzer.predict("")
@@ -96,6 +130,8 @@ def test_distilbert_edge_cases():
     assert "confidence" in res_short
 
 
+@requires_distilbert
+@pytest.mark.integration
 def test_distilbert_cpu_explicit_device():
     analyzer = DistilBertSentimentAnalyzer(device="cpu")
     assert analyzer.device.type == "cpu"
@@ -103,6 +139,7 @@ def test_distilbert_cpu_explicit_device():
     assert res["sentiment"] == "positive"
 
 
+@pytest.mark.unit
 def test_distilbert_unloaded_error():
     analyzer = DistilBertSentimentAnalyzer(model_dir="non_existent_distilbert_dir_123")
     assert analyzer.is_loaded() is False

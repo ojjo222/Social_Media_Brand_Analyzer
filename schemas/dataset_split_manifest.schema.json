@@ -1,0 +1,84 @@
+{
+  "description": "Metadata manifest guaranteeing split isolation and leakage prevention.",
+  "properties": {
+    "dataset_version": {
+      "title": "Dataset Version",
+      "type": "string"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "source_annotations_file": {
+      "title": "Source Annotations File",
+      "type": "string"
+    },
+    "total_input_records": {
+      "title": "Total Input Records",
+      "type": "integer"
+    },
+    "excluded_synthetic_count": {
+      "title": "Excluded Synthetic Count",
+      "type": "integer"
+    },
+    "excluded_archived_test_overlap_count": {
+      "title": "Excluded Archived Test Overlap Count",
+      "type": "integer"
+    },
+    "excluded_non_adjudicated_or_ambiguous_count": {
+      "title": "Excluded Non Adjudicated Or Ambiguous Count",
+      "type": "integer"
+    },
+    "duplicate_families_total": {
+      "title": "Duplicate Families Total",
+      "type": "integer"
+    },
+    "splits": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Splits",
+      "type": "object"
+    },
+    "synthetic_rows_in_val_cal_test": {
+      "default": 0,
+      "title": "Synthetic Rows In Val Cal Test",
+      "type": "integer"
+    },
+    "archived_test_overlap_count": {
+      "default": 0,
+      "title": "Archived Test Overlap Count",
+      "type": "integer"
+    },
+    "split_ratios": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Split Ratios",
+      "type": "object"
+    },
+    "brands_by_split": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "type": "object"
+      },
+      "title": "Brands By Split",
+      "type": "object"
+    }
+  },
+  "required": [
+    "dataset_version",
+    "source_annotations_file",
+    "total_input_records",
+    "excluded_synthetic_count",
+    "excluded_archived_test_overlap_count",
+    "excluded_non_adjudicated_or_ambiguous_count",
+    "duplicate_families_total",
+    "splits",
+    "split_ratios"
+  ],
+  "title": "DatasetSplitManifest",
+  "type": "object"
+}

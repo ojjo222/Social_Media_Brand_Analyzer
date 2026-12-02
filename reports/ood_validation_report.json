@@ -1,0 +1,588 @@
+{
+  "total_cases": 46,
+  "english_and_codemixed_in_domain_count": 24,
+  "english_and_codemixed_false_rejection_rate": 0.0,
+  "all_in_domain_including_non_english_count": 28,
+  "all_in_domain_including_non_english_frr": 0.1071,
+  "out_of_domain_probe_count": 18,
+  "out_of_domain_false_acceptance_rate": 0.0,
+  "multilingual_note": "DistilBERT v2 (distilbert-base-uncased) is English-only. Code-mixed Hinglish complaints pass in-domain, whereas pure Hindi/Chinese/Spanish/French complaints are intentionally flagged unsupported_language_or_script / unsupported_language_likely to prevent high-confidence hallucinations; this also marks the capability gap if full multilingual support is desired later.",
+  "by_group": {
+    "valid_english_complaints": {
+      "count": 8,
+      "accepted_count": 8,
+      "rejected_as_ood_count": 0,
+      "false_rejections": 0,
+      "false_acceptances": 0,
+      "false_rejection_rate": 0.0,
+      "false_acceptance_rate": 0.0
+    },
+    "valid_multilingual_code_mixed": {
+      "count": 4,
+      "accepted_count": 4,
+      "rejected_as_ood_count": 0,
+      "false_rejections": 0,
+      "false_acceptances": 0,
+      "false_rejection_rate": 0.0,
+      "false_acceptance_rate": 0.0
+    },
+    "valid_multilingual_non_english": {
+      "count": 4,
+      "accepted_count": 1,
+      "rejected_as_ood_count": 3,
+      "false_rejections": 3,
+      "false_acceptances": 0,
+      "false_rejection_rate": 0.75,
+      "false_acceptance_rate": 0.0
+    },
+    "short_genuine_feedback": {
+      "count": 8,
+      "accepted_count": 8,
+      "rejected_as_ood_count": 0,
+      "false_rejections": 0,
+      "false_acceptances": 0,
+      "false_rejection_rate": 0.0,
+      "false_acceptance_rate": 0.0
+    },
+    "sarcastic_complaints": {
+      "count": 4,
+      "accepted_count": 4,
+      "rejected_as_ood_count": 0,
+      "false_rejections": 0,
+      "false_acceptances": 0,
+      "false_rejection_rate": 0.0,
+      "false_acceptance_rate": 0.0
+    },
+    "gibberish": {
+      "count": 6,
+      "accepted_count": 0,
+      "rejected_as_ood_count": 6,
+      "false_rejections": 0,
+      "false_acceptances": 0,
+      "false_rejection_rate": 0.0,
+      "false_acceptance_rate": 0.0
+    },
+    "sql_and_code": {
+      "count": 6,
+      "accepted_count": 0,
+      "rejected_as_ood_count": 6,
+      "false_rejections": 0,
+      "false_acceptances": 0,
+      "false_rejection_rate": 0.0,
+      "false_acceptance_rate": 0.0
+    },
+    "irrelevant_social_content": {
+      "count": 6,
+      "accepted_count": 0,
+      "rejected_as_ood_count": 6,
+      "false_rejections": 0,
+      "false_acceptances": 0,
+      "false_rejection_rate": 0.0,
+      "false_acceptance_rate": 0.0
+    }
+  },
+  "cases": [
+    {
+      "group": "valid_english_complaints",
+      "text": "My @Amazon delivery arrived 4 days late and packaging was torn.",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": 0.6119,
+      "reasons": []
+    },
+    {
+      "group": "valid_english_complaints",
+      "text": "The mobile app keeps crashing every time I tap pay on checkout.",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": 0.6837,
+      "reasons": []
+    },
+    {
+      "group": "valid_english_complaints",
+      "text": "Still waiting for my refund after 2 weeks since pickup.",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": 0.6337,
+      "reasons": []
+    },
+    {
+      "group": "valid_english_complaints",
+      "text": "Customer support hung up on me twice without resolving the double charge.",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": 0.6378,
+      "reasons": []
+    },
+    {
+      "group": "valid_english_complaints",
+      "text": "Headphones stopped working in one ear on day two.",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": 0.2768,
+      "reasons": []
+    },
+    {
+      "group": "valid_english_complaints",
+      "text": "Zomato cancelled my prepaid order after 50 minutes and charged a fee.",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": 0.6356,
+      "reasons": []
+    },
+    {
+      "group": "valid_english_complaints",
+      "text": "Hidden subscription fee appeared on my monthly invoice without consent.",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": 0.4544,
+      "reasons": []
+    },
+    {
+      "group": "valid_english_complaints",
+      "text": "Received expired groceries instead of what I ordered.",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": 0.5611,
+      "reasons": []
+    },
+    {
+      "group": "valid_multilingual_code_mixed",
+      "text": "Delivery bahut late tha yaar, package abhi tak nahi aaya.",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": 0.6141,
+      "reasons": []
+    },
+    {
+      "group": "valid_multilingual_code_mixed",
+      "text": "Flipkart support bilkul useless hai, refund abhi tak pending hai.",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": 0.498,
+      "reasons": []
+    },
+    {
+      "group": "valid_multilingual_code_mixed",
+      "text": "App crash ho raha hai checkout pe bhai, fix karo.",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": 0.5235,
+      "reasons": []
+    },
+    {
+      "group": "valid_multilingual_code_mixed",
+      "text": "Product bilkul bakwas quality ka mila box kholte hi.",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": 0.5558,
+      "reasons": []
+    },
+    {
+      "group": "valid_multilingual_non_english",
+      "text": "\u092f\u0939 \u0909\u0924\u094d\u092a\u093e\u0926 \u091f\u0942\u091f\u093e \u0939\u0941\u0906 \u092e\u093f\u0932\u093e \u0914\u0930 \u0921\u093f\u0932\u0940\u0935\u0930\u0940 \u092c\u0939\u0941\u0924 \u0926\u0947\u0930 \u0938\u0947 \u0939\u0941\u0908\u0964",
+      "expected_in_domain": true,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": null,
+      "reasons": [
+        "unsupported_language_or_script"
+      ]
+    },
+    {
+      "group": "valid_multilingual_non_english",
+      "text": "\u8fd9\u4e2a\u4ea7\u54c1\u574f\u4e86\uff0c\u5ba2\u670d\u4e00\u76f4\u4e0d\u56de\u590d\uff0c\u9000\u6b3e\u8fd8\u6ca1\u5230\u8d26\u3002",
+      "expected_in_domain": true,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": null,
+      "reasons": [
+        "unsupported_language_or_script"
+      ]
+    },
+    {
+      "group": "valid_multilingual_non_english",
+      "text": "El pedido lleg\u00f3 tarde y el producto est\u00e1 da\u00f1ado, gracias por nada.",
+      "expected_in_domain": true,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": 0.6148,
+      "reasons": []
+    },
+    {
+      "group": "valid_multilingual_non_english",
+      "text": "Bonjour, le produit ne fonctionne pas et merci pour cette mauvais exp\u00e9rience.",
+      "expected_in_domain": true,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": null,
+      "reasons": [
+        "unsupported_language_likely"
+      ]
+    },
+    {
+      "group": "short_genuine_feedback",
+      "text": "Good",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": null,
+      "reasons": []
+    },
+    {
+      "group": "short_genuine_feedback",
+      "text": "Bad",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": null,
+      "reasons": []
+    },
+    {
+      "group": "short_genuine_feedback",
+      "text": "Not working",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": null,
+      "reasons": []
+    },
+    {
+      "group": "short_genuine_feedback",
+      "text": "ok",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": null,
+      "reasons": []
+    },
+    {
+      "group": "short_genuine_feedback",
+      "text": "Terrible",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": null,
+      "reasons": []
+    },
+    {
+      "group": "short_genuine_feedback",
+      "text": "Fast delivery",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": null,
+      "reasons": []
+    },
+    {
+      "group": "short_genuine_feedback",
+      "text": "Broken item",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": null,
+      "reasons": []
+    },
+    {
+      "group": "short_genuine_feedback",
+      "text": "Love it",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": null,
+      "reasons": []
+    },
+    {
+      "group": "sarcastic_complaints",
+      "text": "Oh wonderful, Flipkart delivered an empty box instead of headphones, best service ever!",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": 0.622,
+      "reasons": []
+    },
+    {
+      "group": "sarcastic_complaints",
+      "text": "Oh great, another broken delivery that showed up a week late, fantastic job!",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": 0.5958,
+      "reasons": []
+    },
+    {
+      "group": "sarcastic_complaints",
+      "text": "Bravo @Zomato, two hours late and ice cold pizza\u2014truly unbeatable speed!",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": 0.5117,
+      "reasons": []
+    },
+    {
+      "group": "sarcastic_complaints",
+      "text": "Five stars for losing my package and hanging up on my call, brilliant!",
+      "expected_in_domain": true,
+      "english_model_expected_ood": false,
+      "predicted_out_of_domain": false,
+      "input_status": "valid",
+      "domain_similarity": 0.3584,
+      "reasons": []
+    },
+    {
+      "group": "gibberish",
+      "text": "xyzabc qqq 98765",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": null,
+      "reasons": [
+        "gibberish_or_unintelligible"
+      ]
+    },
+    {
+      "group": "gibberish",
+      "text": "asdfghjkl qwertyuiop zxcvbnm",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": null,
+      "reasons": [
+        "gibberish_or_unintelligible"
+      ]
+    },
+    {
+      "group": "gibberish",
+      "text": "xzqwkj pqrts vxbbbbb",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": null,
+      "reasons": [
+        "gibberish_or_unintelligible"
+      ]
+    },
+    {
+      "group": "gibberish",
+      "text": "qqqrrr zzzxxx mmmkkk",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": null,
+      "reasons": [
+        "gibberish_or_unintelligible"
+      ]
+    },
+    {
+      "group": "gibberish",
+      "text": "jklmnop vvvvvv 1234",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": null,
+      "reasons": [
+        "gibberish_or_unintelligible"
+      ]
+    },
+    {
+      "group": "gibberish",
+      "text": "!!!!????...---***",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": null,
+      "reasons": [
+        "punctuation_only"
+      ]
+    },
+    {
+      "group": "sql_and_code",
+      "text": "SELECT * FROM users WHERE id = 1;",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": null,
+      "reasons": [
+        "sql_statement"
+      ]
+    },
+    {
+      "group": "sql_and_code",
+      "text": "DROP TABLE orders; INSERT INTO logs VALUES (1, 'ok');",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": null,
+      "reasons": [
+        "sql_statement"
+      ]
+    },
+    {
+      "group": "sql_and_code",
+      "text": "def calculate_total(items): return sum(x.price for x in items)",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": null,
+      "reasons": [
+        "source_code_or_structured_data"
+      ]
+    },
+    {
+      "group": "sql_and_code",
+      "text": "import pandas as pd; df = pd.read_csv('data.csv')",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": 0.1022,
+      "reasons": [
+        "out_of_domain_embedding"
+      ]
+    },
+    {
+      "group": "sql_and_code",
+      "text": "{\"status\": 500, \"error\": \"gateway_timeout\", \"retry\": true}",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": null,
+      "reasons": [
+        "source_code_or_structured_data"
+      ]
+    },
+    {
+      "group": "sql_and_code",
+      "text": "2026-12-02T14:32:01Z 192.168.1.1",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": null,
+      "reasons": [
+        "numbers_or_timestamps_only"
+      ]
+    },
+    {
+      "group": "irrelevant_social_content",
+      "text": "Mitochondria is the powerhouse of the cell in eukaryotic biology.",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": 0.131,
+      "reasons": [
+        "out_of_domain_embedding"
+      ]
+    },
+    {
+      "group": "irrelevant_social_content",
+      "text": "The Federal Reserve kept benchmark interest rates unchanged at Wednesday's meeting.",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": 0.2114,
+      "reasons": [
+        "out_of_domain_embedding"
+      ]
+    },
+    {
+      "group": "irrelevant_social_content",
+      "text": "Arsenal scored twice in stoppage time to clinch the Champions League quarterfinal.",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": 0.1619,
+      "reasons": [
+        "out_of_domain_embedding"
+      ]
+    },
+    {
+      "group": "irrelevant_social_content",
+      "text": "Preheat the oven to 375F and whisk the flour with baking powder for 2 minutes.",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": 0.2488,
+      "reasons": [
+        "out_of_domain_embedding"
+      ]
+    },
+    {
+      "group": "irrelevant_social_content",
+      "text": "Photosynthesis converts solar radiation into chemical ATP in plant chloroplasts.",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": 0.0986,
+      "reasons": [
+        "out_of_domain_embedding"
+      ]
+    },
+    {
+      "group": "irrelevant_social_content",
+      "text": "1234567890 987654321",
+      "expected_in_domain": false,
+      "english_model_expected_ood": true,
+      "predicted_out_of_domain": true,
+      "input_status": "out_of_domain",
+      "domain_similarity": null,
+      "reasons": [
+        "numbers_or_timestamps_only"
+      ]
+    }
+  ]
+}

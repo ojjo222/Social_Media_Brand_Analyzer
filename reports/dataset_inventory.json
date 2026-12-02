@@ -1,0 +1,1379 @@
+{
+  "total_csv_files": 48,
+  "aggregate_provenance_rows_non_checkpoint": {
+    "unverified_or_unknown": 351197,
+    "human_labelled_real": 224667,
+    "llm_generated_synthetic": 137469,
+    "rule_generated_synthetic": 202314
+  },
+  "key_collections": {
+    "distilbert_v2_benchmark_archived": {
+      "train_rows": 128587,
+      "val_rows": 7473,
+      "test_rows": 7473,
+      "note": "Do NOT mix synthetic rows or archived test into new independent splits."
+    },
+    "inference_150k_real_pool": {
+      "rows": 150000,
+      "alnum_unique": 149461,
+      "usable_after_human_annotation": true
+    },
+    "checkpoint_snapshot_rows_excluded_from_totals": 900000
+  },
+  "files": [
+    {
+      "path": "data/annotations/annotation_queue.csv",
+      "size_mb": 0.909,
+      "rows": 1195,
+      "columns": [
+        "comment_id",
+        "raw_text",
+        "cleaned_text_norm",
+        "feedback_domain",
+        "source_name",
+        "source_license",
+        "source_url_or_ref",
+        "platform",
+        "brand",
+        "collection_date",
+        "provenance_class",
+        "language",
+        "pii_scrubbed",
+        "duplicate_family_id"
+      ],
+      "has_sentiment_label": false,
+      "exact_unique_texts": null,
+      "alphanumeric_unique_texts": null,
+      "duplicate_alnum_rows": null,
+      "provenance_counts": {
+        "unverified_or_unknown": 1195
+      },
+      "status_note": "real_world_annotation_queue_or_template (awaiting human labels)",
+      "source_breakdown": {},
+      "sentiment_breakdown": {}
+    },
+    {
+      "path": "data/annotations/external_import_template.csv",
+      "size_mb": 0.0,
+      "rows": 2,
+      "columns": [
+        "raw_text",
+        "platform",
+        "brand",
+        "source_name",
+        "source_license",
+        "collection_date",
+        "feedback_domain",
+        "language"
+      ],
+      "has_sentiment_label": false,
+      "exact_unique_texts": null,
+      "alphanumeric_unique_texts": null,
+      "duplicate_alnum_rows": null,
+      "provenance_counts": {
+        "unverified_or_unknown": 2
+      },
+      "status_note": "real_world_annotation_queue_or_template (awaiting human labels)",
+      "source_breakdown": {},
+      "sentiment_breakdown": {}
+    },
+    {
+      "path": "data/benchmark/adversarial_eval.csv",
+      "size_mb": 0.004,
+      "rows": 35,
+      "columns": [
+        "id",
+        "category",
+        "text",
+        "expected_sentiment",
+        "notes"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 35,
+      "alphanumeric_unique_texts": 35,
+      "duplicate_alnum_rows": 0,
+      "provenance_counts": {
+        "human_labelled_real": 35
+      },
+      "status_note": "labelled",
+      "source_breakdown": {},
+      "sentiment_breakdown": {}
+    },
+    {
+      "path": "data/benchmark/distilbert_v2/test.csv",
+      "size_mb": 1.182,
+      "rows": 7473,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 7473,
+      "alphanumeric_unique_texts": 7427,
+      "duplicate_alnum_rows": 46,
+      "provenance_counts": {
+        "human_labelled_real": 7473
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "twitter": 5713,
+        "kaggle": 1760
+      },
+      "sentiment_breakdown": {
+        "positive": 2990,
+        "negative": 2335,
+        "neutral": 2148
+      }
+    },
+    {
+      "path": "data/benchmark/distilbert_v2/train.csv",
+      "size_mb": 16.392,
+      "rows": 128587,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 128587,
+      "alphanumeric_unique_texts": 126434,
+      "duplicate_alnum_rows": 2153,
+      "provenance_counts": {
+        "human_labelled_real": 59858,
+        "llm_generated_synthetic": 68729
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "synthetic-groq": 63108,
+        "twitter": 45518,
+        "kaggle": 14340,
+        "synthetic-openrouter": 5591,
+        "synthetic-gemini": 30
+      },
+      "sentiment_breakdown": {
+        "positive": 50898,
+        "negative": 41747,
+        "neutral": 35942
+      }
+    },
+    {
+      "path": "data/benchmark/distilbert_v2/validation.csv",
+      "size_mb": 1.215,
+      "rows": 7473,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 7473,
+      "alphanumeric_unique_texts": 7416,
+      "duplicate_alnum_rows": 57,
+      "provenance_counts": {
+        "human_labelled_real": 7473
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "twitter": 5747,
+        "kaggle": 1726
+      },
+      "sentiment_breakdown": {
+        "positive": 2990,
+        "negative": 2335,
+        "neutral": 2148
+      }
+    },
+    {
+      "path": "data/benchmark/test.csv",
+      "size_mb": 1.182,
+      "rows": 7473,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 7473,
+      "alphanumeric_unique_texts": 7427,
+      "duplicate_alnum_rows": 46,
+      "provenance_counts": {
+        "human_labelled_real": 7473
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "twitter": 5713,
+        "kaggle": 1760
+      },
+      "sentiment_breakdown": {
+        "positive": 2990,
+        "negative": 2335,
+        "neutral": 2148
+      }
+    },
+    {
+      "path": "data/benchmark/train.csv",
+      "size_mb": 9.587,
+      "rows": 59780,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 59780,
+      "alphanumeric_unique_texts": 58131,
+      "duplicate_alnum_rows": 1649,
+      "provenance_counts": {
+        "human_labelled_real": 59780
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "twitter": 45440,
+        "kaggle": 14340
+      },
+      "sentiment_breakdown": {
+        "positive": 23919,
+        "negative": 18678,
+        "neutral": 17183
+      }
+    },
+    {
+      "path": "data/benchmark/validation.csv",
+      "size_mb": 1.208,
+      "rows": 7473,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 7473,
+      "alphanumeric_unique_texts": 7416,
+      "duplicate_alnum_rows": 57,
+      "provenance_counts": {
+        "human_labelled_real": 7473
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "twitter": 5747,
+        "kaggle": 1726
+      },
+      "sentiment_breakdown": {
+        "positive": 2990,
+        "negative": 2335,
+        "neutral": 2148
+      }
+    },
+    {
+      "path": "data/demo/dashboard_comments_100k.csv",
+      "size_mb": 65.975,
+      "rows": 100000,
+      "columns": [
+        "id",
+        "comment",
+        "original_text",
+        "sentiment",
+        "confidence",
+        "sentiment_confidence",
+        "is_negative",
+        "brand",
+        "platform",
+        "source",
+        "complaint_cluster",
+        "cluster_id",
+        "complaint_category",
+        "provenance"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 100000,
+      "alphanumeric_unique_texts": 99725,
+      "duplicate_alnum_rows": 275,
+      "provenance_counts": {
+        "unverified_or_unknown": 100000
+      },
+      "status_note": "demo_fixture_simulated_annotations (do not use for training/eval)",
+      "source_breakdown": {
+        "amazon_polarity": 26667,
+        "cardiffnlp_tweet_eval_sentiment": 19998,
+        "google_play_store_reviews": 16667,
+        "youtube_comments": 16667,
+        "reddit_gadgets": 13333,
+        "yelp_review_full": 6666,
+        "twitter_project_batches": 2
+      },
+      "sentiment_breakdown": {
+        "positive": 49117,
+        "negative": 32029,
+        "neutral": 18854
+      }
+    },
+    {
+      "path": "data/processed/clustered_comments.csv",
+      "size_mb": 0.069,
+      "rows": 273,
+      "columns": [
+        "id",
+        "platform",
+        "brand",
+        "comment",
+        "original_text",
+        "sentiment",
+        "complaint_cluster",
+        "complaint_category",
+        "cluster_label"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 170,
+      "alphanumeric_unique_texts": 153,
+      "duplicate_alnum_rows": 120,
+      "provenance_counts": {
+        "rule_generated_synthetic": 273
+      },
+      "status_note": "labelled",
+      "source_breakdown": {},
+      "sentiment_breakdown": {
+        "negative": 273
+      }
+    },
+    {
+      "path": "data/processed/inference_150k/raw_comments_150k.csv",
+      "size_mb": 47.644,
+      "rows": 150000,
+      "columns": [
+        "id",
+        "comment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": false,
+      "exact_unique_texts": 150000,
+      "alphanumeric_unique_texts": 149461,
+      "duplicate_alnum_rows": 539,
+      "provenance_counts": {
+        "unverified_or_unknown": 150000
+      },
+      "status_note": "real_public_texts_unlabelled (valid text source; awaits human annotation)",
+      "source_breakdown": {
+        "amazon_polarity": 40000,
+        "cardiffnlp_tweet_eval_sentiment": 29997,
+        "google_play_store_reviews": 25000,
+        "youtube_comments": 25000,
+        "reddit_gadgets": 20000,
+        "yelp_review_full": 10000,
+        "twitter_project_batches": 3
+      },
+      "sentiment_breakdown": {}
+    },
+    {
+      "path": "data/processed/negative.csv",
+      "size_mb": 10.926,
+      "rows": 32029,
+      "columns": [
+        "id",
+        "comment",
+        "sentiment",
+        "confidence",
+        "platform",
+        "brand"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 32029,
+      "alphanumeric_unique_texts": 32001,
+      "duplicate_alnum_rows": 28,
+      "provenance_counts": {
+        "unverified_or_unknown": 32029
+      },
+      "status_note": "simulated_demo_sentiment_shards (derived from dashboard_comments_100k; do not use for eval)",
+      "source_breakdown": {},
+      "sentiment_breakdown": {
+        "negative": 32029
+      }
+    },
+    {
+      "path": "data/processed/neutral.csv",
+      "size_mb": 4.464,
+      "rows": 18854,
+      "columns": [
+        "id",
+        "comment",
+        "sentiment",
+        "confidence",
+        "platform",
+        "brand"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 18854,
+      "alphanumeric_unique_texts": 18828,
+      "duplicate_alnum_rows": 26,
+      "provenance_counts": {
+        "unverified_or_unknown": 18854
+      },
+      "status_note": "simulated_demo_sentiment_shards (derived from dashboard_comments_100k; do not use for eval)",
+      "source_breakdown": {},
+      "sentiment_breakdown": {
+        "neutral": 18854
+      }
+    },
+    {
+      "path": "data/processed/positive.csv",
+      "size_mb": 15.814,
+      "rows": 49117,
+      "columns": [
+        "id",
+        "comment",
+        "sentiment",
+        "confidence",
+        "platform",
+        "brand"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 49117,
+      "alphanumeric_unique_texts": 49039,
+      "duplicate_alnum_rows": 78,
+      "provenance_counts": {
+        "unverified_or_unknown": 49117
+      },
+      "status_note": "simulated_demo_sentiment_shards (derived from dashboard_comments_100k; do not use for eval)",
+      "source_breakdown": {},
+      "sentiment_breakdown": {
+        "positive": 49117
+      }
+    },
+    {
+      "path": "data/processed/smoke_test/clustered_complaints.csv",
+      "size_mb": 0.001,
+      "rows": 8,
+      "columns": [
+        "id",
+        "brand",
+        "comment",
+        "cluster_id",
+        "cluster_label",
+        "complaint_category"
+      ],
+      "has_sentiment_label": false,
+      "exact_unique_texts": 8,
+      "alphanumeric_unique_texts": 8,
+      "duplicate_alnum_rows": 0,
+      "provenance_counts": {
+        "rule_generated_synthetic": 8
+      },
+      "status_note": "unlabelled",
+      "source_breakdown": {},
+      "sentiment_breakdown": {}
+    },
+    {
+      "path": "data/processed/smoke_test/negative.csv",
+      "size_mb": 0.001,
+      "rows": 8,
+      "columns": [
+        "id",
+        "comment",
+        "sentiment",
+        "confidence",
+        "brand",
+        "platform"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 8,
+      "alphanumeric_unique_texts": 8,
+      "duplicate_alnum_rows": 0,
+      "provenance_counts": {
+        "rule_generated_synthetic": 8
+      },
+      "status_note": "labelled",
+      "source_breakdown": {},
+      "sentiment_breakdown": {
+        "negative": 8
+      }
+    },
+    {
+      "path": "data/processed/smoke_test/neutral.csv",
+      "size_mb": 0.0,
+      "rows": 4,
+      "columns": [
+        "id",
+        "comment",
+        "sentiment",
+        "confidence",
+        "brand",
+        "platform"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 4,
+      "alphanumeric_unique_texts": 4,
+      "duplicate_alnum_rows": 0,
+      "provenance_counts": {
+        "rule_generated_synthetic": 4
+      },
+      "status_note": "labelled",
+      "source_breakdown": {},
+      "sentiment_breakdown": {
+        "neutral": 4
+      }
+    },
+    {
+      "path": "data/processed/smoke_test/positive.csv",
+      "size_mb": 0.0,
+      "rows": 3,
+      "columns": [
+        "id",
+        "comment",
+        "sentiment",
+        "confidence",
+        "brand",
+        "platform"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 3,
+      "alphanumeric_unique_texts": 3,
+      "duplicate_alnum_rows": 0,
+      "provenance_counts": {
+        "rule_generated_synthetic": 3
+      },
+      "status_note": "labelled",
+      "source_breakdown": {},
+      "sentiment_breakdown": {
+        "positive": 3
+      }
+    },
+    {
+      "path": "data/raw/comments_batch_01.csv",
+      "size_mb": 1.958,
+      "rows": 10000,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 10000,
+      "alphanumeric_unique_texts": 9844,
+      "duplicate_alnum_rows": 156,
+      "provenance_counts": {
+        "human_labelled_real": 10000
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "kaggle": 10000
+      },
+      "sentiment_breakdown": {
+        "positive": 6139,
+        "neutral": 2486,
+        "negative": 1375
+      }
+    },
+    {
+      "path": "data/raw/comments_batch_02.csv",
+      "size_mb": 2.025,
+      "rows": 10000,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 10000,
+      "alphanumeric_unique_texts": 9878,
+      "duplicate_alnum_rows": 122,
+      "provenance_counts": {
+        "human_labelled_real": 10000
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "kaggle": 7830,
+        "twitter": 2170
+      },
+      "sentiment_breakdown": {
+        "positive": 5906,
+        "neutral": 2639,
+        "negative": 1455
+      }
+    },
+    {
+      "path": "data/raw/comments_batch_03.csv",
+      "size_mb": 1.377,
+      "rows": 10000,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 10000,
+      "alphanumeric_unique_texts": 9548,
+      "duplicate_alnum_rows": 452,
+      "provenance_counts": {
+        "human_labelled_real": 10000
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "twitter": 10000
+      },
+      "sentiment_breakdown": {
+        "negative": 3941,
+        "positive": 3241,
+        "neutral": 2818
+      }
+    },
+    {
+      "path": "data/raw/comments_batch_04.csv",
+      "size_mb": 1.394,
+      "rows": 10000,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 10000,
+      "alphanumeric_unique_texts": 9580,
+      "duplicate_alnum_rows": 420,
+      "provenance_counts": {
+        "human_labelled_real": 10000
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "twitter": 10000
+      },
+      "sentiment_breakdown": {
+        "positive": 4339,
+        "neutral": 3335,
+        "negative": 2326
+      }
+    },
+    {
+      "path": "data/raw/comments_batch_05.csv",
+      "size_mb": 1.482,
+      "rows": 10000,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 10000,
+      "alphanumeric_unique_texts": 9606,
+      "duplicate_alnum_rows": 394,
+      "provenance_counts": {
+        "human_labelled_real": 10000
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "twitter": 10000
+      },
+      "sentiment_breakdown": {
+        "negative": 3505,
+        "positive": 3287,
+        "neutral": 3208
+      }
+    },
+    {
+      "path": "data/raw/comments_batch_06.csv",
+      "size_mb": 1.529,
+      "rows": 10000,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 10000,
+      "alphanumeric_unique_texts": 9638,
+      "duplicate_alnum_rows": 362,
+      "provenance_counts": {
+        "human_labelled_real": 10000
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "twitter": 10000
+      },
+      "sentiment_breakdown": {
+        "negative": 4593,
+        "positive": 3167,
+        "neutral": 2240
+      }
+    },
+    {
+      "path": "data/raw/comments_batch_07.csv",
+      "size_mb": 1.511,
+      "rows": 10000,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 10000,
+      "alphanumeric_unique_texts": 9631,
+      "duplicate_alnum_rows": 369,
+      "provenance_counts": {
+        "human_labelled_real": 10000
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "twitter": 10000
+      },
+      "sentiment_breakdown": {
+        "negative": 4759,
+        "neutral": 3026,
+        "positive": 2215
+      }
+    },
+    {
+      "path": "data/raw/comments_batch_08.csv",
+      "size_mb": 1.293,
+      "rows": 10000,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 10000,
+      "alphanumeric_unique_texts": 9789,
+      "duplicate_alnum_rows": 211,
+      "provenance_counts": {
+        "human_labelled_real": 5102,
+        "llm_generated_synthetic": 4898
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "twitter": 5102,
+        "synthetic-groq": 4868,
+        "synthetic-gemini": 30
+      },
+      "sentiment_breakdown": {
+        "positive": 3753,
+        "negative": 3168,
+        "neutral": 3079
+      }
+    },
+    {
+      "path": "data/raw/comments_batch_09.csv",
+      "size_mb": 0.373,
+      "rows": 3727,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 3727,
+      "alphanumeric_unique_texts": 3723,
+      "duplicate_alnum_rows": 4,
+      "provenance_counts": {
+        "llm_generated_synthetic": 3727
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "synthetic-groq": 3727
+      },
+      "sentiment_breakdown": {
+        "positive": 1562,
+        "negative": 1394,
+        "neutral": 771
+      }
+    },
+    {
+      "path": "data/raw/comments_batch_10.csv",
+      "size_mb": 0.987,
+      "rows": 10000,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 10000,
+      "alphanumeric_unique_texts": 9990,
+      "duplicate_alnum_rows": 10,
+      "provenance_counts": {
+        "llm_generated_synthetic": 10000
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "synthetic-groq": 10000
+      },
+      "sentiment_breakdown": {
+        "positive": 4010,
+        "negative": 3183,
+        "neutral": 2807
+      }
+    },
+    {
+      "path": "data/raw/comments_batch_11.csv",
+      "size_mb": 1.003,
+      "rows": 10000,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 10000,
+      "alphanumeric_unique_texts": 9994,
+      "duplicate_alnum_rows": 6,
+      "provenance_counts": {
+        "llm_generated_synthetic": 10000
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "synthetic-groq": 10000
+      },
+      "sentiment_breakdown": {
+        "positive": 3738,
+        "negative": 3203,
+        "neutral": 3059
+      }
+    },
+    {
+      "path": "data/raw/comments_batch_12.csv",
+      "size_mb": 0.945,
+      "rows": 10000,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 10000,
+      "alphanumeric_unique_texts": 9986,
+      "duplicate_alnum_rows": 14,
+      "provenance_counts": {
+        "llm_generated_synthetic": 10000
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "synthetic-groq": 10000
+      },
+      "sentiment_breakdown": {
+        "positive": 3884,
+        "negative": 3400,
+        "neutral": 2716
+      }
+    },
+    {
+      "path": "data/raw/comments_batch_13.csv",
+      "size_mb": 0.94,
+      "rows": 10000,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 10000,
+      "alphanumeric_unique_texts": 9984,
+      "duplicate_alnum_rows": 16,
+      "provenance_counts": {
+        "llm_generated_synthetic": 10000
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "synthetic-groq": 10000
+      },
+      "sentiment_breakdown": {
+        "positive": 3965,
+        "negative": 3314,
+        "neutral": 2721
+      }
+    },
+    {
+      "path": "data/raw/comments_batch_14.csv",
+      "size_mb": 0.961,
+      "rows": 10000,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 10000,
+      "alphanumeric_unique_texts": 9991,
+      "duplicate_alnum_rows": 9,
+      "provenance_counts": {
+        "llm_generated_synthetic": 10000
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "synthetic-groq": 10000
+      },
+      "sentiment_breakdown": {
+        "positive": 3680,
+        "negative": 3399,
+        "neutral": 2921
+      }
+    },
+    {
+      "path": "data/raw/comments_batch_15.csv",
+      "size_mb": 1.027,
+      "rows": 10000,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 10000,
+      "alphanumeric_unique_texts": 9978,
+      "duplicate_alnum_rows": 22,
+      "provenance_counts": {
+        "llm_generated_synthetic": 10000
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "synthetic-openrouter": 5476,
+        "synthetic-groq": 4524
+      },
+      "sentiment_breakdown": {
+        "positive": 4108,
+        "negative": 3442,
+        "neutral": 2450
+      }
+    },
+    {
+      "path": "data/raw/comments_batch_16.csv",
+      "size_mb": 0.013,
+      "rows": 115,
+      "columns": [
+        "text",
+        "sentiment",
+        "brand",
+        "platform",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 115,
+      "alphanumeric_unique_texts": 115,
+      "duplicate_alnum_rows": 0,
+      "provenance_counts": {
+        "llm_generated_synthetic": 115
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "synthetic-openrouter": 115
+      },
+      "sentiment_breakdown": {
+        "negative": 59,
+        "neutral": 30,
+        "positive": 26
+      }
+    },
+    {
+      "path": "data/raw/smoke_test/smoke_comments.csv",
+      "size_mb": 0.002,
+      "rows": 15,
+      "columns": [
+        "id",
+        "comment",
+        "brand",
+        "platform"
+      ],
+      "has_sentiment_label": false,
+      "exact_unique_texts": 15,
+      "alphanumeric_unique_texts": 15,
+      "duplicate_alnum_rows": 0,
+      "provenance_counts": {
+        "rule_generated_synthetic": 15
+      },
+      "status_note": "unlabelled",
+      "source_breakdown": {},
+      "sentiment_breakdown": {}
+    },
+    {
+      "path": "data/raw/test_comments.csv",
+      "size_mb": 0.0,
+      "rows": 3,
+      "columns": [
+        "id",
+        "text",
+        "platform",
+        "brand"
+      ],
+      "has_sentiment_label": false,
+      "exact_unique_texts": 3,
+      "alphanumeric_unique_texts": 3,
+      "duplicate_alnum_rows": 0,
+      "provenance_counts": {
+        "rule_generated_synthetic": 3
+      },
+      "status_note": "unlabelled",
+      "source_breakdown": {},
+      "sentiment_breakdown": {}
+    },
+    {
+      "path": "data/synthetic/comments.csv",
+      "size_mb": 0.101,
+      "rows": 800,
+      "columns": [
+        "id",
+        "text",
+        "platform",
+        "brand",
+        "sentiment",
+        "complaint_category"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 413,
+      "alphanumeric_unique_texts": 359,
+      "duplicate_alnum_rows": 441,
+      "provenance_counts": {
+        "rule_generated_synthetic": 800
+      },
+      "status_note": "labelled",
+      "source_breakdown": {},
+      "sentiment_breakdown": {
+        "positive": 312,
+        "negative": 273,
+        "neutral": 215
+      }
+    },
+    {
+      "path": "data/synthetic/distilbert_v2_200k/checkpoints/checkpoint_025000.csv",
+      "size_mb": 7.092,
+      "rows": 25000,
+      "columns": [
+        "id",
+        "text",
+        "sentiment",
+        "brand",
+        "domain",
+        "platform",
+        "phenomenon",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 25000,
+      "alphanumeric_unique_texts": 25000,
+      "duplicate_alnum_rows": 0,
+      "provenance_counts": {
+        "rule_generated_synthetic": 25000
+      },
+      "status_note": "intermediate_snapshot_of_synthetic_200k",
+      "source_breakdown": {
+        "synthetic-contextual-engine": 25000
+      },
+      "sentiment_breakdown": {
+        "negative": 8334,
+        "neutral": 8333,
+        "positive": 8333
+      }
+    },
+    {
+      "path": "data/synthetic/distilbert_v2_200k/checkpoints/checkpoint_050000.csv",
+      "size_mb": 14.334,
+      "rows": 50000,
+      "columns": [
+        "id",
+        "text",
+        "sentiment",
+        "brand",
+        "domain",
+        "platform",
+        "phenomenon",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 50000,
+      "alphanumeric_unique_texts": 50000,
+      "duplicate_alnum_rows": 0,
+      "provenance_counts": {
+        "rule_generated_synthetic": 50000
+      },
+      "status_note": "intermediate_snapshot_of_synthetic_200k",
+      "source_breakdown": {
+        "synthetic-contextual-engine": 50000
+      },
+      "sentiment_breakdown": {
+        "negative": 16667,
+        "neutral": 16667,
+        "positive": 16666
+      }
+    },
+    {
+      "path": "data/synthetic/distilbert_v2_200k/checkpoints/checkpoint_075000.csv",
+      "size_mb": 21.68,
+      "rows": 75000,
+      "columns": [
+        "id",
+        "text",
+        "sentiment",
+        "brand",
+        "domain",
+        "platform",
+        "phenomenon",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 75000,
+      "alphanumeric_unique_texts": 75000,
+      "duplicate_alnum_rows": 0,
+      "provenance_counts": {
+        "rule_generated_synthetic": 75000
+      },
+      "status_note": "intermediate_snapshot_of_synthetic_200k",
+      "source_breakdown": {
+        "synthetic-contextual-engine": 75000
+      },
+      "sentiment_breakdown": {
+        "negative": 25000,
+        "neutral": 25000,
+        "positive": 25000
+      }
+    },
+    {
+      "path": "data/synthetic/distilbert_v2_200k/checkpoints/checkpoint_100000.csv",
+      "size_mb": 29.096,
+      "rows": 100000,
+      "columns": [
+        "id",
+        "text",
+        "sentiment",
+        "brand",
+        "domain",
+        "platform",
+        "phenomenon",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 100000,
+      "alphanumeric_unique_texts": 100000,
+      "duplicate_alnum_rows": 0,
+      "provenance_counts": {
+        "rule_generated_synthetic": 100000
+      },
+      "status_note": "intermediate_snapshot_of_synthetic_200k",
+      "source_breakdown": {
+        "synthetic-contextual-engine": 100000
+      },
+      "sentiment_breakdown": {
+        "negative": 33334,
+        "neutral": 33333,
+        "positive": 33333
+      }
+    },
+    {
+      "path": "data/synthetic/distilbert_v2_200k/checkpoints/checkpoint_125000.csv",
+      "size_mb": 36.557,
+      "rows": 125000,
+      "columns": [
+        "id",
+        "text",
+        "sentiment",
+        "brand",
+        "domain",
+        "platform",
+        "phenomenon",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 125000,
+      "alphanumeric_unique_texts": 125000,
+      "duplicate_alnum_rows": 0,
+      "provenance_counts": {
+        "rule_generated_synthetic": 125000
+      },
+      "status_note": "intermediate_snapshot_of_synthetic_200k",
+      "source_breakdown": {
+        "synthetic-contextual-engine": 125000
+      },
+      "sentiment_breakdown": {
+        "negative": 41667,
+        "neutral": 41667,
+        "positive": 41666
+      }
+    },
+    {
+      "path": "data/synthetic/distilbert_v2_200k/checkpoints/checkpoint_150000.csv",
+      "size_mb": 44.03,
+      "rows": 150000,
+      "columns": [
+        "id",
+        "text",
+        "sentiment",
+        "brand",
+        "domain",
+        "platform",
+        "phenomenon",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 150000,
+      "alphanumeric_unique_texts": 150000,
+      "duplicate_alnum_rows": 0,
+      "provenance_counts": {
+        "rule_generated_synthetic": 150000
+      },
+      "status_note": "intermediate_snapshot_of_synthetic_200k",
+      "source_breakdown": {
+        "synthetic-contextual-engine": 150000
+      },
+      "sentiment_breakdown": {
+        "negative": 50000,
+        "neutral": 50000,
+        "positive": 50000
+      }
+    },
+    {
+      "path": "data/synthetic/distilbert_v2_200k/checkpoints/checkpoint_175000.csv",
+      "size_mb": 51.561,
+      "rows": 175000,
+      "columns": [
+        "id",
+        "text",
+        "sentiment",
+        "brand",
+        "domain",
+        "platform",
+        "phenomenon",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 175000,
+      "alphanumeric_unique_texts": 175000,
+      "duplicate_alnum_rows": 0,
+      "provenance_counts": {
+        "rule_generated_synthetic": 175000
+      },
+      "status_note": "intermediate_snapshot_of_synthetic_200k",
+      "source_breakdown": {
+        "synthetic-contextual-engine": 175000
+      },
+      "sentiment_breakdown": {
+        "negative": 58334,
+        "neutral": 58333,
+        "positive": 58333
+      }
+    },
+    {
+      "path": "data/synthetic/distilbert_v2_200k/checkpoints/checkpoint_200000.csv",
+      "size_mb": 59.105,
+      "rows": 200000,
+      "columns": [
+        "id",
+        "text",
+        "sentiment",
+        "brand",
+        "domain",
+        "platform",
+        "phenomenon",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 200000,
+      "alphanumeric_unique_texts": 200000,
+      "duplicate_alnum_rows": 0,
+      "provenance_counts": {
+        "rule_generated_synthetic": 200000
+      },
+      "status_note": "intermediate_snapshot_of_synthetic_200k",
+      "source_breakdown": {
+        "synthetic-contextual-engine": 200000
+      },
+      "sentiment_breakdown": {
+        "negative": 66667,
+        "neutral": 66667,
+        "positive": 66666
+      }
+    },
+    {
+      "path": "data/synthetic/distilbert_v2_200k/synthetic_200k_comments.csv",
+      "size_mb": 59.105,
+      "rows": 200000,
+      "columns": [
+        "id",
+        "text",
+        "sentiment",
+        "brand",
+        "domain",
+        "platform",
+        "phenomenon",
+        "source"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 200000,
+      "alphanumeric_unique_texts": 200000,
+      "duplicate_alnum_rows": 0,
+      "provenance_counts": {
+        "rule_generated_synthetic": 200000
+      },
+      "status_note": "labelled",
+      "source_breakdown": {
+        "synthetic-contextual-engine": 200000
+      },
+      "sentiment_breakdown": {
+        "negative": 66667,
+        "neutral": 66667,
+        "positive": 66666
+      }
+    },
+    {
+      "path": "data/synthetic/sentiment_train.csv",
+      "size_mb": 0.083,
+      "rows": 1200,
+      "columns": [
+        "text",
+        "sentiment"
+      ],
+      "has_sentiment_label": true,
+      "exact_unique_texts": 513,
+      "alphanumeric_unique_texts": 413,
+      "duplicate_alnum_rows": 787,
+      "provenance_counts": {
+        "rule_generated_synthetic": 1200
+      },
+      "status_note": "labelled",
+      "source_breakdown": {},
+      "sentiment_breakdown": {
+        "positive": 483,
+        "negative": 409,
+        "neutral": 308
+      }
+    }
+  ]
+}

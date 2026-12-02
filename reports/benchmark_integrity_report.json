@@ -1,0 +1,328 @@
+{
+  "benchmark_files": {
+    "train": "data/benchmark/distilbert_v2/train.csv",
+    "validation": "data/benchmark/distilbert_v2/validation.csv",
+    "test": "data/benchmark/distilbert_v2/test.csv",
+    "note": "Existing benchmark test.csv is preserved untouched as the historical baseline."
+  },
+  "dataset_composition": {
+    "train_rows": 128587,
+    "train_sources": {
+      "synthetic-groq": 63108,
+      "twitter": 45518,
+      "kaggle": 14340,
+      "synthetic-openrouter": 5591,
+      "synthetic-gemini": 30
+    },
+    "train_synthetic_fraction": 0.5345,
+    "val_rows": 7473,
+    "val_sources": {
+      "twitter": 5747,
+      "kaggle": 1726
+    },
+    "test_rows": 7473,
+    "test_sources": {
+      "twitter": 5713,
+      "kaggle": 1760
+    },
+    "test_synthetic_fraction": 0.0,
+    "reported_summary_provenance": null
+  },
+  "train_test_overlap": {
+    "exact_raw_text_matches": 0,
+    "exact_cleaned_text_matches": 0,
+    "exact_alphanumeric_matches": 365,
+    "tfidf_cosine_ge_0_90_count": 1243,
+    "tfidf_cosine_ge_0_90_pct": 16.63,
+    "classification_of_ge_0_90_pairs": {
+      "punctuation_or_handle_variant_duplicate": 333,
+      "near_duplicate_wording_or_template": 761,
+      "short_phrase_natural_overlap": 88,
+      "shared_idiom_or_topic_similarity": 61
+    },
+    "sample_pairs_by_type": {
+      "punctuation_or_handle_variant_duplicate": [
+        {
+          "test_text": "youtu.be/r-aTRU18xxY go spam glidey sent me for a shoutout",
+          "nearest_train_text": "youtu.be / r-aTRU18xxY go spam glidey sent me for a shoutout",
+          "train_source": "twitter",
+          "test_source": "twitter",
+          "cosine": 1.0
+        },
+        {
+          "test_text": "Overwatch is dead to me pic.twitter.com/AKPuJrRu2D",
+          "nearest_train_text": "Overwatch is dead to me pic.twitter.com / AKPuJrRu2D",
+          "train_source": "twitter",
+          "test_source": "twitter",
+          "cosine": 1.0
+        },
+        {
+          "test_text": "Johnson & Johnson is about to enter phase 3 trials of a COVID vaccine that only works in one dose, they claim.\n\nRemember how J&J was found guilty of having cancer causing baby powder?\n\nAsk yourself honestly: do you trust these Pharma companies? I don\u2019t ...",
+          "nearest_train_text": "Johnson & Johnson is about to enter phase 3 trials of a COVID vaccine that only works in one dose, they claim.. . Remember how J&J was found guilty of having cancer causing baby powder?. . Ask yourself honestly: do you trust these Pharma companies? I don\u2019t ...",
+          "train_source": "twitter",
+          "test_source": "twitter",
+          "cosine": 1.0
+        }
+      ],
+      "near_duplicate_wording_or_template": [
+        {
+          "test_text": "Servers still lagging and costing us ranked games? Personally felt this would have been fixed by now??@Rainbow6Game",
+          "nearest_train_text": "Servers still lagging and costing us ranked games? I thought this would have been fixed by now??@Rainbow6Game",
+          "train_source": "twitter",
+          "test_source": "twitter",
+          "cosine": 0.9117
+        },
+        {
+          "test_text": "Ranked Dota 2 with me, myself, and 9 others.... . .  . . twitch.tv/noisiness_",
+          "nearest_train_text": "From Ranked Dota 2 with me, myself, and 9 others.... . .  . . twitch.tv/noisiness_",
+          "train_source": "twitter",
+          "test_source": "twitter",
+          "cosine": 0.9188
+        },
+        {
+          "test_text": "Radio Hey, . Another warning about fake accounts.. My social media on twitter, Instagram & Facebook are all RhandlerR with a blue verification tick. No secret accounts. No google hang out. Block & report these sad and pathetic tweet twats. pic.twitter.com/5rm2e9Icgk",
+          "nearest_train_text": "Hey, . Another warning about fake accounts.. My social media on twitter, Instagram & Facebook are all RhandlerR with a blue verification tick. No secret accounts. No google hang out. Block & report these sad and pathetic tweet twats. pic.twitter.com/5rm2e9Icgk",
+          "train_source": "twitter",
+          "test_source": "twitter",
+          "cosine": 0.9928
+        }
+      ],
+      "short_phrase_natural_overlap": [
+        {
+          "test_text": "\u0e40\u0e2b\u0e49\u0e22\u0e27\u0e49\u0e32\u0e27\u0e21\u0e32\u0e01 \u0e02\u0e19\u0e25\u0e38\u0e01\u0e0b\u0e39\u0e48\u0e40\u0e25\u0e22 \u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e41\u0e23\u0e01 \u0e14\u0e39\u0e2e\u0e32\u0e40\u0e25\u0e22\u0e19\u0e30 \u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e17\u0e35\u0e48 2 \u0e14\u0e39\u0e08\u0e23\u0e34\u0e07\u0e08\u0e31\u0e07\u0e2d\u0e25\u0e31\u0e07\u0e01\u0e32\u0e23\u0e2e\u0e32\u0e19\u0e34\u0e14\u0e19\u0e36\u0e07 \u0e15\u0e31\u0e27\u0e23\u0e49\u0e32\u0e22\u0e14\u0e39\u0e44\u0e21\u0e48\u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e43\u0e19\u0e04\u0e2d\u0e21\u0e21\u0e34\u0e27\u0e41\u0e15\u0e48\u0e01\u0e47\u0e14\u0e39\u0e19\u0e48\u0e32\u0e01\u0e25\u0e31\u0e27\u0e19\u0e30 \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e31\u0e19\u0e2a\u0e4c\u0e41\u0e19\u0e48\u0e46",
+          "nearest_train_text": "\u0e01\u0e2d\u0e23\u0e4c\u0e04\u0e37\u0e2d\u0e40\u0e40\u0e1a\u0e1a \u0e40\u0e0a\u0e35\u0e48\u0e22 \u0e02\u0e19\u0e25\u0e38\u0e01 \u0e1c\u0e21\u0e40\u0e1b\u0e47\u0e19\u0e40\u0e40\u0e1f\u0e19\u0e04\u0e2d\u0e21\u0e34\u0e04\u0e17\u0e35\u0e48\u0e0a\u0e2d\u0e1a\u0e01\u0e2d\u0e23\u0e4c\u0e19\u0e30\u0e40\u0e40\u0e25\u0e30\u0e1e\u0e2d\u0e21\u0e32\u0e40\u0e40\u0e1a\u0e1a\u0e19\u0e35\u0e49\u0e40\u0e40\u0e21\u0e48\u0e07\u0e42\u0e04\u0e23\u0e15\u0e19\u0e48\u0e32\u0e01\u0e25\u0e31\u0e27\u0e42\u0e04\u0e23\u0e15\u0e0a\u0e2d\u0e1a\u0e40\u0e25\u0e22\u0e22\u0e22 \u0e1a\u0e32\u0e07\u0e04\u0e19\u0e2d\u0e32\u0e08\u0e08\u0e30\u0e27\u0e48\u0e32\u0e21\u0e31\u0e19\u0e44\u0e21\u0e48\u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e01\u0e2d\u0e23\u0e4c\u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e2d\u0e30\u0e44\u0e23\u0e44\u0e21\u0e48\u0e23\u0e39\u0e49\u0e40\u0e40\u0e15\u0e48\u0e2a\u0e48\u0e27\u0e19\u0e15\u0e31\u0e27\u0e1c\u0e21\u0e42\u0e04\u0e23\u0e15\u0e0a\u0e2d\u0e1a\u0e21\u0e31\u0e19\u0e14\u0e39\u0e14\u0e38\u0e14\u0e31\u0e19\u0e19\u0e48\u0e32\u0e01\u0e25\u0e31\u0e27\u0e14\u0e39\u0e40\u0e40\u0e1a\u0e1a\u0e15\u0e31\u0e27\u0e23\u0e49\u0e32\u0e22\u0e08\u0e4b\u0e32\u0e46\u0e40\u0e25\u0e22\u0e2d\u0e48\u0e30 \u0e43\u0e2b\u0e49 1010 \u0e40\u0e25\u0e22\u0e2d\u0e48\u0e30 \u0e15\u0e37\u0e48\u0e19\u0e40\u0e15\u0e49\u0e19 \u0e27\u0e38\u0e49\u0e22\u0e22\u0e22\u0e22",
+          "train_source": "kaggle",
+          "test_source": "kaggle",
+          "cosine": 0.9091
+        },
+        {
+          "test_text": "Biggest fraud ever",
+          "nearest_train_text": "Biggest Fraud",
+          "train_source": "twitter",
+          "test_source": "twitter",
+          "cosine": 0.9021
+        },
+        {
+          "test_text": "THIS IS SO A",
+          "nearest_train_text": "THIS IS SO FUNNYAKSKSJWJ",
+          "train_source": "twitter",
+          "test_source": "twitter",
+          "cosine": 1.0
+        }
+      ],
+      "shared_idiom_or_topic_similarity": [
+        {
+          "test_text": "[Top 10] FIFA 19 Strongest Players.. on.com/articles/fifa-\u2026.. @FIFAcom @EASPORTS @EA Show]",
+          "nearest_train_text": "[Top 10] FIFA 19 Strongest Formations. . gamersdecide.com/articles/fifa-\u2026. . @FIFAcom @EASPORTS @EA https://t.co/DbWQFG6JcB",
+          "train_source": "twitter",
+          "test_source": "twitter",
+          "cosine": 0.904
+        },
+        {
+          "test_text": "being scared to open Facebook rn.",
+          "nearest_train_text": "I\u2019m scared to open Facebook rn.",
+          "train_source": "twitter",
+          "test_source": "twitter",
+          "cosine": 0.972
+        },
+        {
+          "test_text": "Peacekeeper is love  . . store.playstation.com/",
+          "nearest_train_text": "A peacemaker is love... store.playstation.com /",
+          "train_source": "twitter",
+          "test_source": "twitter",
+          "cosine": 1.0
+        }
+      ]
+    }
+  },
+  "overall_test_metrics": {
+    "count": 7473,
+    "accuracy": 0.8524,
+    "macro_f1": 0.849,
+    "weighted_f1": 0.8524
+  },
+  "stratified_by_source": {
+    "kaggle": {
+      "count": 1760,
+      "accuracy": 0.8273,
+      "macro_f1": 0.7695,
+      "weighted_f1": 0.8266
+    },
+    "twitter": {
+      "count": 5713,
+      "accuracy": 0.8601,
+      "macro_f1": 0.8581,
+      "weighted_f1": 0.8601
+    }
+  },
+  "stratified_by_overlap": {
+    "non_near_dup_cos_lt_0_85": {
+      "count": 5472,
+      "accuracy": 0.8357,
+      "macro_f1": 0.8296,
+      "weighted_f1": 0.8359
+    },
+    "moderate_overlap_0_85_to_0_90": {
+      "count": 758,
+      "accuracy": 0.9063,
+      "macro_f1": 0.9056,
+      "weighted_f1": 0.9063
+    },
+    "near_dup_cos_ge_0_90": {
+      "count": 1243,
+      "accuracy": 0.893,
+      "macro_f1": 0.8927,
+      "weighted_f1": 0.8929
+    }
+  },
+  "stratified_by_platform": {
+    "twitter": {
+      "count": 5713,
+      "accuracy": 0.8601,
+      "macro_f1": 0.8581,
+      "weighted_f1": 0.8601
+    },
+    "youtube": {
+      "count": 1760,
+      "accuracy": 0.8273,
+      "macro_f1": 0.7695,
+      "weighted_f1": 0.8266
+    }
+  },
+  "stratified_top_brands": {
+    "unknown": {
+      "count": 1760,
+      "accuracy": 0.8273,
+      "macro_f1": 0.7695,
+      "weighted_f1": 0.8266
+    },
+    "TomClancysGhostRecon": {
+      "count": 228,
+      "accuracy": 0.8772,
+      "macro_f1": 0.8732,
+      "weighted_f1": 0.8751
+    },
+    "MaddenNFL": {
+      "count": 228,
+      "accuracy": 0.9079,
+      "macro_f1": 0.8044,
+      "weighted_f1": 0.9052
+    },
+    "johnson&johnson": {
+      "count": 222,
+      "accuracy": 0.8874,
+      "macro_f1": 0.834,
+      "weighted_f1": 0.8855
+    },
+    "Microsoft": {
+      "count": 220,
+      "accuracy": 0.8773,
+      "macro_f1": 0.8722,
+      "weighted_f1": 0.8762
+    },
+    "NBA2K": {
+      "count": 212,
+      "accuracy": 0.9057,
+      "macro_f1": 0.8345,
+      "weighted_f1": 0.907
+    },
+    "Verizon": {
+      "count": 206,
+      "accuracy": 0.8544,
+      "macro_f1": 0.8364,
+      "weighted_f1": 0.8507
+    },
+    "AssassinsCreed": {
+      "count": 203,
+      "accuracy": 0.8768,
+      "macro_f1": 0.7626,
+      "weighted_f1": 0.8807
+    },
+    "TomClancysRainbowSix": {
+      "count": 201,
+      "accuracy": 0.8806,
+      "macro_f1": 0.8567,
+      "weighted_f1": 0.8789
+    },
+    "LeagueOfLegends": {
+      "count": 200,
+      "accuracy": 0.86,
+      "macro_f1": 0.8636,
+      "weighted_f1": 0.8603
+    },
+    "HomeDepot": {
+      "count": 198,
+      "accuracy": 0.8687,
+      "macro_f1": 0.8432,
+      "weighted_f1": 0.8677
+    },
+    "Hearthstone": {
+      "count": 197,
+      "accuracy": 0.8579,
+      "macro_f1": 0.8674,
+      "weighted_f1": 0.8587
+    }
+  },
+  "confusion_matrix_labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "confusion_matrix": [
+    [
+      2030,
+      180,
+      125
+    ],
+    [
+      164,
+      1719,
+      265
+    ],
+    [
+      113,
+      256,
+      2621
+    ]
+  ],
+  "classification_report": {
+    "negative": {
+      "precision": 0.8799306458604248,
+      "recall": 0.8693790149892934,
+      "f1-score": 0.8746230073244291,
+      "support": 2335.0
+    },
+    "neutral": {
+      "precision": 0.7976798143851508,
+      "recall": 0.8002793296089385,
+      "f1-score": 0.7989774575877295,
+      "support": 2148.0
+    },
+    "positive": {
+      "precision": 0.8704749252739954,
+      "recall": 0.8765886287625418,
+      "f1-score": 0.87352107982003,
+      "support": 2990.0
+    },
+    "accuracy": 0.8524019804630001,
+    "macro avg": {
+      "precision": 0.8493617951731903,
+      "recall": 0.8487489911202579,
+      "f1-score": 0.8490405149107295,
+      "support": 7473.0
+    },
+    "weighted avg": {
+      "precision": 0.8525055969426792,
+      "recall": 0.8524019804630001,
+      "f1-score": 0.8524389575355111,
+      "support": 7473.0
+    }
+  },
+  "future_independent_evaluation_protocol": {
+    "1_dedup_grouping": "Normalize text (alphanumeric + minhash/TF-IDF >= 0.85 connected components) and group near-duplicate families BEFORE splitting (GroupShuffleSplit / StratifiedGroupKFold).",
+    "2_zero_synthetic_benchmark": "Validation calibration and test benchmarks must contain 0% LLM-synthetic text; reserve synthetic data strictly for optional training augmentation experiments with ablation.",
+    "3_stratification": "Stratify test benchmarks by source/platform (Twitter, Reddit, YouTube, app reviews), domain/brand, and genuine negative complaint categories.",
+    "4_calibration_split": "Hold out an independent real human-labelled calibration split (~2,000 rows) separate from checkpoint selection validation and final test.",
+    "5_adversarial_gate": "Always run adversarial/sarcasm & OOD gates alongside macro benchmark metrics."
+  }
+}

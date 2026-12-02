@@ -1,0 +1,250 @@
+{
+  "default_model": {
+    "method": "embedding_kmeans",
+    "model_dir": "models/clustering",
+    "n_clusters": 8,
+    "training_rows": 273,
+    "unique_cleaned_texts": 37,
+    "min_similarity_threshold": 0.27,
+    "min_category_margin_threshold": 0.025
+  },
+  "cluster_details": {
+    "0": {
+      "assigned_theme": "Refund Issues",
+      "top_terms": "refund weeks waiting pending refund money",
+      "size": 60,
+      "unique_cleaned_texts": 7,
+      "sample_unique_complaints": [
+        "Where is my money @Amazon? Refund not processed after return #scam",
+        "Flipkart arbitrarily rejected my valid return and refund claim.",
+        "Still waiting for my pending refund from Paytm after 3 weeks.",
+        "Still waiting for my pending refund from Flipkart after 3 weeks.",
+        "Where is my money @PhonePe? Refund not processed after return #scam",
+        "Payment failed but the money was deducted from my bank by Flipkart."
+      ]
+    },
+    "1": {
+      "assigned_theme": "App & Technical Bugs",
+      "top_terms": "checkout empties checkout critical bug app app cart",
+      "size": 16,
+      "unique_cleaned_texts": 2,
+      "sample_unique_complaints": [
+        "Critical bug in Amazon app: cart empties itself on checkout.",
+        "PhonePe website is completely broken on checkout page.",
+        "Critical bug in Paytm app: cart empties itself on checkout.",
+        "paytm website is completely broken on checkout page.",
+        "Flipkart website is completely broken on checkout page.",
+        "Critical bug in Swiggy app: cart empties itself on checkout."
+      ]
+    },
+    "2": {
+      "assigned_theme": "Delivery Problems",
+      "top_terms": "delivery food late delayed inconsistent delayed",
+      "size": 39,
+      "unique_cleaned_texts": 6,
+      "sample_unique_complaints": [
+        "Been stuck on hold for 45 mins with Flipkart phone support.",
+        "waited 4 hours for my food delivery from @phonepe. disgraceful delay.",
+        "Food from PhonePe was cold, stale, and smelled awful.",
+        "Been stuck on hold for 45 mins with Paytm phone support.",
+        "Food from Zomato was cold, stale, and smelled awful.",
+        "Late delivery again, Swiggy is so inconsistent and delayed."
+      ]
+    },
+    "3": {
+      "assigned_theme": "Customer Support",
+      "top_terms": "representative support useless impossible help customer",
+      "size": 49,
+      "unique_cleaned_texts": 7,
+      "sample_unique_complaints": [
+        "The automated bot on Flipkart is useless, can never speak to a human.",
+        "Delivery driver from Swiggy was extremely rude and unhelpful.",
+        "amazon customer support is totally unresponsive and useless.",
+        "why is it impossible to get help from a representative at paytm?",
+        "Overcharged by PhonePe on checkout and support refuses to adjust the bill.",
+        "Delivery driver from PhonePe was extremely rude and unhelpful."
+      ]
+    },
+    "4": {
+      "assigned_theme": "App & Technical Bugs",
+      "top_terms": "respond glitchy app fix buggy don respond buttons don",
+      "size": 14,
+      "unique_cleaned_texts": 1,
+      "sample_unique_complaints": [
+        "fix your buggy and glitchy app @phonepe! buttons don't respond.",
+        "Fix your buggy and glitchy app @PhonePe! Buttons don't respond.",
+        "Fix your buggy and glitchy app @Paytm! Buttons don't respond.",
+        "Fix your buggy and glitchy app @Zomato! Buttons don't respond.",
+        "Fix your buggy and glitchy app @Swiggy! Buttons don't respond.",
+        "Fix your buggy and glitchy app @Amazon! Buttons don't respond."
+      ]
+    },
+    "5": {
+      "assigned_theme": "App & Technical Bugs",
+      "top_terms": "time open tab search freezes time app freezes",
+      "size": 17,
+      "unique_cleaned_texts": 2,
+      "sample_unique_complaints": [
+        "The PhonePe app keeps crashing constantly when I try to pay.",
+        "App freezes every time I open the search tab on Paytm.",
+        "app freezes every time i open the search tab on zomato.",
+        "the phonepe app keeps crashing constantly when i try to pay.",
+        "App freezes every time I open the search tab on Flipkart.",
+        "App freezes every time I open the search tab on Swiggy."
+      ]
+    },
+    "6": {
+      "assigned_theme": "Product Quality",
+      "top_terms": "received item quality received broken broken counterfeit",
+      "size": 48,
+      "unique_cleaned_texts": 7,
+      "sample_unique_complaints": [
+        "The item I received from Swiggy is broken and counterfeit.",
+        "Received a spoiled item from Paytm. Horrible quality check.",
+        "The packaging from @Flipkart was completely crushed and leaking.",
+        "Received a spoiled item from Amazon. Horrible quality check.",
+        "Terrible quality from Zomato. Defective product right out of the box.",
+        "Tracking status says delivered but I received nothing from Swiggy."
+      ]
+    },
+    "7": {
+      "assigned_theme": "Billing & Overcharging",
+      "top_terms": "renew subscription renew cancelled subscription auto did subscription",
+      "size": 30,
+      "unique_cleaned_texts": 5,
+      "sample_unique_complaints": [
+        "Can't log into my Paytm account, getting internal error 500.",
+        "Hidden fees and unauthorized charges on PhonePe? Disgusting practice.",
+        "why did my subscription for amazon auto-renew after i cancelled?",
+        "PhonePe charged my account twice for the exact same order.",
+        "Flipkart charged my account twice for the exact same order.",
+        "Why did my subscription for PhonePe auto-renew after I cancelled?"
+      ]
+    }
+  },
+  "mixed_cluster_diagnosis": {
+    "C2_Delivery_Problems": "Mixes courier delay complaints with phone support hold-time and stale food complaints due to limited 54-template semantic coverage.",
+    "C3_Customer_Support": "Includes rude delivery driver phrasing alongside automated bot/agent support complaints.",
+    "C6_Product_Quality": "Mixes counterfeit/broken items with crushed/leaking transit packaging.",
+    "C7_Billing_Overcharging": "Mixes subscription auto-renew/hidden fees with login HTTP 500 errors."
+  },
+  "probe_predictions": [
+    {
+      "expected_group": "Delivery Problems",
+      "text": "My order is delayed by five days and delivery partner is unreachable.",
+      "predicted_cluster": 2,
+      "predicted_category": "Delivery Problems",
+      "similarity": 0.6431,
+      "category_margin": 0.2093,
+      "uncertain": false,
+      "uncertain_reason": null
+    },
+    {
+      "expected_group": "Delivery Problems",
+      "text": "Your @Amazon delivery driver threw my package in the rain.",
+      "predicted_cluster": 2,
+      "predicted_category": "Delivery Problems",
+      "similarity": 0.439,
+      "category_margin": 0.0217,
+      "uncertain": false,
+      "uncertain_reason": null
+    },
+    {
+      "expected_group": "Product Quality",
+      "text": "The headphones arrived broken with a cracked casing out of the box.",
+      "predicted_cluster": 6,
+      "predicted_category": "Product Quality",
+      "similarity": 0.4677,
+      "category_margin": 0.2442,
+      "uncertain": false,
+      "uncertain_reason": null
+    },
+    {
+      "expected_group": "Customer Support",
+      "text": "Customer support closed my ticket without answering after 45 minutes on hold.",
+      "predicted_cluster": 3,
+      "predicted_category": "Customer Support",
+      "similarity": 0.5951,
+      "category_margin": 0.1853,
+      "uncertain": false,
+      "uncertain_reason": null
+    },
+    {
+      "expected_group": "Billing & Overcharging",
+      "text": "I was charged twice on my credit card for one order.",
+      "predicted_cluster": 7,
+      "predicted_category": "Billing & Overcharging",
+      "similarity": 0.6489,
+      "category_margin": 0.1794,
+      "uncertain": false,
+      "uncertain_reason": null
+    },
+    {
+      "expected_group": "Refund Issues",
+      "text": "Still waiting for my pending refund after 3 weeks since return pickup.",
+      "predicted_cluster": 0,
+      "predicted_category": "Refund Issues",
+      "similarity": 0.7909,
+      "category_margin": 0.3611,
+      "uncertain": false,
+      "uncertain_reason": null
+    },
+    {
+      "expected_group": "App & Technical Bugs",
+      "text": "The mobile app keeps crashing on checkout with error 500.",
+      "predicted_cluster": 1,
+      "predicted_category": "App & Technical Bugs",
+      "similarity": 0.6203,
+      "category_margin": 0.3776,
+      "uncertain": false,
+      "uncertain_reason": null
+    },
+    {
+      "expected_group": "App & Technical Bugs",
+      "text": "Login screen freezes every time I enter OTP.",
+      "predicted_cluster": 5,
+      "predicted_category": "App & Technical Bugs",
+      "similarity": 0.3864,
+      "category_margin": 0.2132,
+      "uncertain": false,
+      "uncertain_reason": null
+    },
+    {
+      "expected_group": "Cross-Category Mixed",
+      "text": "Ordered food arrived two hours late and the container was leaking and spoiled.",
+      "predicted_cluster": 2,
+      "predicted_category": "Delivery Problems",
+      "similarity": 0.7092,
+      "category_margin": 0.2276,
+      "uncertain": false,
+      "uncertain_reason": null
+    },
+    {
+      "expected_group": "Vague / Unclear",
+      "text": "Not happy with this whole situation at all.",
+      "predicted_cluster": -1,
+      "predicted_category": "Uncategorized / Low Confidence",
+      "similarity": 0.2418,
+      "category_margin": 0.0461,
+      "uncertain": true,
+      "uncertain_reason": "low_centroid_similarity"
+    },
+    {
+      "expected_group": "Off-Topic Negative",
+      "text": "I hate Monday morning traffic jam in heavy rain.",
+      "predicted_cluster": -1,
+      "predicted_category": "Uncategorized / Low Confidence",
+      "similarity": 0.2534,
+      "category_margin": 0.031,
+      "uncertain": true,
+      "uncertain_reason": "low_centroid_similarity"
+    }
+  ],
+  "dbscan_experimental_check": {
+    "status": "experimental_only",
+    "new_real_complaints_tested": 8,
+    "assigned_as_noise_count": 4,
+    "note": "High training silhouette (0.8399) reflects repeated synthetic templates; fails to generalize to novel real phrasings."
+  },
+  "data_collection_schema": "data/benchmark/complaint_labeling_schema.json"
+}

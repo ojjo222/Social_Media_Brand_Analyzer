@@ -31,14 +31,14 @@ The system features fine-tuned **DistilBERT** as its primary transformer sentime
 Brands receive thousands of customer mentions, reviews, and inquiries across various social media platforms daily. Manually sorting through these comments to identify dissatisfied customers and categorize operational issues is slow and prone to errors.
 
 This project delivers an end-to-end automated pipeline that:
-- **Ingests & Validates** social media text and metadata across platforms and brands.
+- **Ingests & Validates** social media text and metadata across platforms and brands, plus a PII-scrubbing real-world collection pipeline (`src/data/collector.py`, `scripts/import_real_data.py`).
 - **Preprocesses & Cleans** informal text (handling URLs, mentions, hashtags, character repetitions, HTML entities, and emojis).
-- **Classifies Sentiment** via a fine-tuned DistilBERT transformer (or TF-IDF baseline) into Positive, Neutral, or Negative with calibrated confidence scores.
-- **Filters Negative Feedback** for high-priority operational triage.
-- **Clusters Complaints** using unsupervised learning to group similar issues together.
-- **Extracts Themes & Labels** representing real operational problems (e.g., Delivery Problems, Refund Issues, App Bugs, Customer Support, Billing & Overcharging, Product Quality).
-- **Serves Predictions** via high-performance FastAPI REST endpoints.
-- **Visualizes Metrics** through an interactive, multi-tab Streamlit dashboard.
+- **OOD & Input-Quality Detection** (`src/preprocessing/ood.py`) guards against gibberish, SQL/source code, pure numbers/timestamps, punctuation-only strings, unsupported non-Latin scripts, and off-topic text while preserving legitimate short feedback (`"Good"`, `"Bad"`, `"Not working"`), surfacing `out_of_domain` and `needs_review` triage flags without mislabeling uncertain inputs as neutral.
+- **Classifies Sentiment** via fine-tuned **DistilBERT v2** (`models/distilbert/gfg_distilbert_sentiment_v2`) as primary model (with optional trained **TF-IDF + Logistic Regression** fallback when configured).
+- **Filters Verified In-Domain Negative Feedback** (never passing OOD inputs to clustering).
+- **Clusters Complaints** via **Embedding K-Means ($k=8$)** (`all-MiniLM-L6-v2` on brand-stripped text) with centroid-similarity and category-margin uncertainty gating (`min_similarity=0.27`, `min_category_margin=0.025`).
+- **Human Annotation & Leakage-Free Splitting** (`src/dashboard/annotate.py`, `src/data/splitter.py`) for human review, sarcasm tagging, expert adjudication, and duplicate-family-grouped `dev_train`/`dev_val`/`calibration`/`independent_test` splits.
+- **Serves Predictions & Visualizes Metrics** via FastAPI REST endpoints and an interactive multi-tab Streamlit dashboard (`src/dashboard/app.py`).
 
 ---
 
@@ -177,15 +177,15 @@ Ensure you have **Python 3.10+** installed.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/pranavgrv7981/GFG_PROJ.git
-   cd GFG_PROJ
+   git clone https://github.com/ojjo222/Social_Media_Brand_Analyzer.git
+   cd Social_Media_Brand_Analyzer
    ```
 
 2. Create and activate a virtual environment:
    ```bash
    # Windows PowerShell
-   python -m venv .venv
-   .venv\Scripts\Activate.ps1
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
    ```
 
 3. Install required dependencies:
@@ -212,12 +212,19 @@ MODEL_DIR=models
 DATA_DIR=data
 LOG_LEVEL=INFO
 SENTIMENT_MODEL=distilbert
+ALLOW_SENTIMENT_FALLBACK=true
+CLUSTERING_METHOD=embedding_kmeans
+CLUSTERING_MODEL_DIR=models/clustering
 ```
 
 ### Model Switching
-The sentiment engine can be toggled via the `SENTIMENT_MODEL` environment variable:
-- `SENTIMENT_MODEL=distilbert` (default): Uses the fine-tuned transformer. If artifacts are missing, it automatically logs a warning and falls back to TF-IDF.
-- `SENTIMENT_MODEL=tfidf`: Explicitly uses the lightweight classical TF-IDF model.
+- **Sentiment Engine (`SENTIMENT_MODEL`)**:
+  - `SENTIMENT_MODEL=distilbert` (default): Uses the fine-tuned transformer (`models/distilbert/gfg_distilbert_sentiment_v2`, then `v1`). When `ALLOW_SENTIMENT_FALLBACK=true` and DistilBERT artifacts are missing, it logs a warning and falls back to a trained TF-IDF model if present (never an untrained fallback).
+  - `SENTIMENT_MODEL=tfidf`: Explicitly uses the classical TF-IDF (`DEMO_ONLY`) baseline.
+- **Clustering Engine (`CLUSTERING_METHOD`)**:
+  - `embedding_kmeans` (default): Brand-stripped `all-MiniLM-L6-v2` embeddings + K-Means (`models/clustering` or `models/clustering/embedding_kmeans`).
+  - `tfidf_kmeans`: Brand-stripped TF-IDF + K-Means (`models/clustering/tfidf_kmeans`).
+  - `embedding_dbscan`: Brand-stripped `all-MiniLM-L6-v2` embeddings + DBSCAN (`models/clustering/embedding_dbscan`).
 
 ---
 
@@ -278,19 +285,57 @@ python scripts/train_clustering.py
 - **Inference Mode**: Evaluated in `torch.no_grad()` mode with dynamic CPU/CUDA device detection.
 - **Preprocessing**: Light cleaning via `clean_text_for_transformer` (strips URLs and unescapes HTML entities, while **preserving punctuation, word order, and stopwords** required by the transformer).
 
-### Model Artifact Strategy
-- **Git Exclusion**: `models/` is explicitly listed in `.gitignore` to prevent committing heavy binary weights (~255 MB) into standard Git history.
+### Model Artifact Strategy & Restoration
+- **Why DistilBERT Weights Are Excluded from Git**: `models/distilbert/gfg_distilbert_sentiment_v2/model.safetensors` is **255.43 MB** (exceeding GitHub's 100 MB per-file limit), and Git LFS remote storage/authentication is not configured on `origin`. All duplicate backup directories (`models/distilbert - Copy/`) and large model weights under `models/` remain ignored by `.gitignore`.
+- **OOD Reference Artifact (`models/ood/`)**: Lightweight (`~70 KB`) topic prototypes (`domain_reference.npz`) and metadata (`domain_reference_metadata.json`) are included directly and can also be regenerated anytime from training text:
+  ```powershell
+  .\venv\Scripts\python.exe scripts/build_ood_reference.py --input-csv data/benchmark/distilbert_v2/train.csv
+  ```
 - **Local Artifact Placement**:
-  Place the extracted model files into `models/distilbert/` (or `models/distilbert/gfg_distilbert_sentiment/`):
+  Restore or download the DistilBERT v2 weights into `models/distilbert/gfg_distilbert_sentiment_v2/` (and optional v1 into `models/distilbert/gfg_distilbert_sentiment/`):
   ```text
-  models/distilbert/gfg_distilbert_sentiment/
+  models/distilbert/gfg_distilbert_sentiment_v2/
   ├── config.json
-  ├── model.safetensors
+  ├── evaluation_report.json
+  ├── model.safetensors          # 255.43 MB (obtain from release/team artifact store or train locally)
+  ├── MODEL_CARD.txt
+  ├── special_tokens_map.json
   ├── tokenizer.json
   ├── tokenizer_config.json
-  └── training_args.bin
+  ├── training_args.bin
+  └── vocab.txt
   ```
-- **Fallback Guarantee**: If the DistilBERT directory is missing or unreadable, the system logs a clean warning and falls back to `SentimentAnalyzer` (TF-IDF).
+- **Rebuilding Local Artifacts on a Fresh Checkout**:
+  1. DistilBERT v2 (requires labelled training split at `data/benchmark/distilbert_v2/`):
+     ```powershell
+     .\venv\Scripts\python.exe scripts/train_distilbert.py --fp16
+     ```
+  2. TF-IDF Sentiment Baseline (`DEMO_ONLY`, synthetic data):
+     ```powershell
+     .\venv\Scripts\python.exe scripts/train_sentiment.py
+     ```
+  3. Complaint Clustering (`embedding_kmeans` $k=8$ default, `tfidf_kmeans`, `embedding_dbscan` experimental):
+     ```powershell
+     .\venv\Scripts\python.exe scripts/train_clustering.py --method embeddings --n-clusters 8 --model-dir models/clustering
+     .\venv\Scripts\python.exe scripts/train_clustering.py --method tfidf --n-clusters 6 --model-dir models/clustering/tfidf_kmeans
+     .\venv\Scripts\python.exe scripts/train_clustering.py --method dbscan --eps 0.4 --min-samples 5 --model-dir models/clustering/embedding_dbscan
+     ```
+  4. OOD Domain Reference (`models/ood/`):
+     ```powershell
+     .\venv\Scripts\python.exe scripts/build_ood_reference.py
+     ```
+- **Fallback Guarantee**: If DistilBERT artifacts are missing and `ALLOW_SENTIMENT_FALLBACK=true`, the factory falls back only if a **trained** TF-IDF model exists at `models/sentiment/pipeline.joblib`; it never switches silently to an untrained model.
+
+### Reliability, OOD, Calibration & Human Annotation Tools
+- **OOD Validation & Benchmark Integrity Audits**:
+  - `.\venv\Scripts\python.exe scripts/evaluate_ood.py` -> `reports/ood_validation_report.{json,md}`
+  - `.\venv\Scripts\python.exe scripts/run_phase3_to_5_audits.py` -> `reports/calibration_report.json`, `reports/adversarial_evaluation.json`, `reports/benchmark_integrity_report.json`
+  - **Calibration Note**: Temperature scaling (`src/sentiment/calibration.py`) refuses `validation.csv` and `test.csv` leakage; production remains `uncalibrated` until an independent human-labelled calibration split is annotated.
+- **Human Annotation & Dataset Splitting Workflow** (see [docs/ANNOTATION_GUIDELINES.md](docs/ANNOTATION_GUIDELINES.md) and [docs/ADDING_LABELLED_DATA.md](docs/ADDING_LABELLED_DATA.md)):
+  - Import real public comments (PII-scrubbed, synthetic-blocked): `.\venv\Scripts\python.exe scripts/import_real_data.py --sample-per-source 200 --group-duplicates`
+  - Launch Streamlit Annotation Studio: `.\venv\Scripts\streamlit.exe run src/dashboard/annotate.py`
+  - Build duplicate-family-grouped splits: `.\venv\Scripts\python.exe scripts/build_dataset_splits.py`
+  - Run versioned model comparison: `.\venv\Scripts\python.exe scripts/evaluate_models.py --test-csv <split_csv> --run-version <tag>`
 
 ---
 
@@ -300,28 +345,23 @@ The final sentiment models were evaluated on the **7,473 held-out real-world com
 
 ### Final Comparison Benchmark
 
-| Model | Architecture | Training Comments | Test Comments | Test Accuracy | Test Macro F1 | Improvement |
+| Model | Architecture | Training Comments | Test Comments | Test Accuracy | Test Macro F1 | Notes |
 |---|---|---|---|---|---|---|
-| **Baseline** | TF-IDF + Logistic Regression | 59,780 | 7,473 | 76.84% | **76.12%** | — |
-| **New Model** | **DistilBERT (`distilbert-base-uncased`)** | 59,780 | 7,473 | **84.38%** | **83.97%** | **+7.85% F1** |
+| **TF-IDF (`DEMO_ONLY`)** | TF-IDF + Logistic Regression | 358 unique (synthetic) | 5-fold OOF | 62.85% | **56.35%** | Synthetic template baseline (`data/synthetic/sentiment_train.csv`) |
+| **DistilBERT v2 (Default)** | **DistilBERT (`distilbert-base-uncased`)** | 128,587 | 7,473 | **85.24%** | **84.90%** | Evaluated on untouched `data/benchmark/distilbert_v2/test.csv` |
 
-### DistilBERT Detailed Metrics (on 7,473 Held-Out Comments)
-- **Accuracy**: **84.38%**
-- **Macro Precision**: **84.00%**
-- **Macro Recall**: **83.96%**
-- **Macro F1-Score**: **83.97%**
-- **Net Gain**: **+7.85 percentage points** over the TF-IDF baseline.
+### DistilBERT v2 Detailed Metrics (on 7,473 Held-Out Comments)
+- **Accuracy**: **85.24%** (CPU FP32 verification; `85.25%` in Colab `evaluation_report.json`)
+- **Macro Precision**: **84.94%**
+- **Macro Recall**: **84.87%**
+- **Macro F1-Score**: **84.90%**
+- **Weighted F1-Score**: **85.24%**
 
 ### Complaint Clustering Metrics (`models/clustering/metrics.json`)
-Evaluated across $k=3$ through $k=10$ using the Silhouette Coefficient:
-- **Optimal $k$**: 10 (Silhouette score: `0.3384`)
-- **Extracted Themes**:
-  - *Delivery Problems*
-  - *Customer Support*
-  - *Billing & Overcharging*
-  - *Refund Issues*
-  - *App & Technical Bugs*
-  - *Product Quality*
+Evaluated on the `273` negative-only comments in `data/synthetic/comments.csv` after stripping URLs, `@mentions`, and brand/platform names (`reports/clustering_comparison.json`):
+- **Default (`embedding_kmeans`, $k=8$)**: Silhouette `0.3083`, Davies-Bouldin `1.7726`, Calinski-Harabasz `26.93`, ARI `0.6479`, NMI `0.7295` (covers all 6 operational themes)
+- **TF-IDF K-Means (`tfidf_kmeans`, $k=6$)**: Silhouette `0.2060`, Davies-Bouldin `2.7174`, Calinski-Harabasz `13.84`, ARI `0.3824`, NMI `0.5843`
+- **Embedding DBSCAN (`embedding_dbscan`, $\text{eps}=0.4, \text{min\_samples}=5$)**: 26 clusters, `5.49%` noise, Silhouette `0.8399`, ARI `0.3621`, NMI `0.7027`
 
 ---
 
@@ -423,23 +463,20 @@ curl -X POST "http://localhost:8000/predict" \
 
 ## 13. Testing
 
-The project maintains an automated test suite with **69 passing unit and integration tests**:
+The project maintains an automated test suite with **137 unit, model, and integration tests**:
 
 Run the full test suite:
 ```bash
-python -m pytest -v
+.\venv\Scripts\python.exe -m pytest -v
 ```
 
 ### Test Suite Structure:
-- `tests/test_label_csv.py`: 12 tests covering CSV validation, ID/comment auto-detection, null/empty comment safety, sentiment segregation, schema uniformity, and row invariants.
-- `tests/test_distilbert.py`: 10 tests covering transformer loading, device fallback, tokenization, confidence ranges, edge cases, and batched inferences.
-- `tests/test_sentiment_factory.py`: 4 tests validating dynamic model selection, fallback logic, and uniform interfaces.
-- `tests/test_sentiment.py`: 6 tests verifying TF-IDF baseline loading and inferences.
-- `tests/test_api.py`: 10 tests verifying `/health`, `/model/info`, `/clusters`, `/predict`, `/predict/batch`, and `/insights`.
-- `tests/test_clustering.py`: 5 tests verifying K-Means cluster assignment and theme inference.
-- `tests/test_pipeline.py`: 4 tests verifying end-to-end processing.
-- `tests/test_data_loader.py`: 8 tests verifying CSV/JSON data reading and validation.
-- `tests/test_preprocessing.py`: 10 tests verifying text normalization and validators.
+- `tests/test_api.py`: REST routes (`/health`, `/ready`, `/model/info`, `/clusters`, `/predict`, `/predict/batch`, `/insights`), HTTP 503/500 failure handling.
+- `tests/test_ood_and_calibration.py`: OOD & quality detection, valid short comments, pipeline OOD gating, sarcasm review triage, and calibration leakage guards.
+- `tests/test_phase11_data_and_harness.py`: PII scrubbing, real-world ingestion guards, 6-category schema checks, duplicate-family grouping & zero-leakage splitting, human annotation & adjudication persistence, and versioned evaluation harness.
+- `tests/test_dashboard.py`: Streamlit payload builders, OOD/needs-review normalization, and backend error surfacing.
+- `tests/test_end_to_end_integration.py`: Full API + Pipeline end-to-end integration tests.
+- `tests/test_distilbert.py`, `tests/test_sentiment.py`, `tests/test_sentiment_factory.py`, `tests/test_clustering.py`, `tests/test_pipeline.py`, `tests/test_data_loader.py`, `tests/test_data_preparation.py`, `tests/test_preprocessing.py`: Model, clustering, pipeline, and preprocessing coverage.
 
 ---
 

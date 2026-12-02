@@ -1,0 +1,29 @@
+{
+    "tfidf_kmeans": {
+        "n_clusters": 6,
+        "noise_ratio": 0.0,
+        "silhouette": 0.206,
+        "davies_bouldin": 2.7174,
+        "calinski_harabasz": 13.84,
+        "ari": 0.3824,
+        "nmi": 0.5843
+    },
+    "embedding_kmeans": {
+        "n_clusters": 6,
+        "noise_ratio": 0.0,
+        "silhouette": 0.2346,
+        "davies_bouldin": 1.9521,
+        "calinski_harabasz": 26.24,
+        "ari": 0.6776,
+        "nmi": 0.7847
+    },
+    "embedding_dbscan": {
+        "n_clusters": 26,
+        "noise_ratio": 0.0549,
+        "silhouette": 0.8399,
+        "davies_bouldin": 0.5351,
+        "calinski_harabasz": 99.28,
+        "ari": 0.3621,
+        "nmi": 0.7027
+    }
+}

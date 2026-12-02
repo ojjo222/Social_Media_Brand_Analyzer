@@ -13,6 +13,9 @@ class Settings:
     MODEL_DIR: str = os.getenv("MODEL_DIR", "models")
     DATA_DIR: str = os.getenv("DATA_DIR", "data")
     SENTIMENT_MODEL: str = os.getenv("SENTIMENT_MODEL", "distilbert").lower()
+    ALLOW_SENTIMENT_FALLBACK: bool = os.getenv("ALLOW_SENTIMENT_FALLBACK", "true").lower() in {"1", "true", "yes"}
+    CLUSTERING_METHOD: str = os.getenv("CLUSTERING_METHOD", "embedding_kmeans").lower()
+    CLUSTERING_MODEL_DIR: str = os.getenv("CLUSTERING_MODEL_DIR", "models/clustering")
     
     LOG_LEVEL: str = os.getenv("LOG_LEVEL", "INFO")
     

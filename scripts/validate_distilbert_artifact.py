@@ -5,9 +5,14 @@ import torch
 import torch.nn.functional as F
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
-def validate():
-    model_dir = Path("models/distilbert/gfg_distilbert_sentiment")
-    if not model_dir.exists():
+def validate(model_dir_arg=None):
+    if model_dir_arg:
+        model_dir = Path(model_dir_arg)
+    elif Path("models/distilbert/gfg_distilbert_sentiment_v2").exists():
+        model_dir = Path("models/distilbert/gfg_distilbert_sentiment_v2")
+    elif Path("models/distilbert/gfg_distilbert_sentiment").exists():
+        model_dir = Path("models/distilbert/gfg_distilbert_sentiment")
+    else:
         model_dir = Path("models/distilbert")
 
     print(f"Inspecting directory: {model_dir}")

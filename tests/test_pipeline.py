@@ -1,7 +1,10 @@
 import pytest
 from src.pipeline import Pipeline
+from src.sentiment.analyzer import SentimentAnalyzer
+from src.clustering.clusterer import ComplaintClusterer
 
 
+@pytest.mark.model
 def test_pipeline_process_positive_comment():
     pipe = Pipeline()
     res = pipe.process_comment(
@@ -17,6 +20,7 @@ def test_pipeline_process_positive_comment():
     assert res["platform"] == "twitter"
 
 
+@pytest.mark.model
 def test_pipeline_process_negative_comment():
     pipe = Pipeline()
     res = pipe.process_comment(
@@ -30,6 +34,7 @@ def test_pipeline_process_negative_comment():
     assert res["complaint_category"] is not None
 
 
+@pytest.mark.unit
 def test_pipeline_invalid_comment():
     pipe = Pipeline()
     res = pipe.process_comment("")
@@ -39,16 +44,30 @@ def test_pipeline_invalid_comment():
     assert "error" in res_whitespace
 
 
+@pytest.mark.unit
+def test_pipeline_unloaded_models_raise():
+    pipe = Pipeline(
+        sentiment_analyzer=SentimentAnalyzer(model_dir="missing_sentiment_dir"),
+        clusterer=ComplaintClusterer(model_dir="missing_clustering_dir"),
+    )
+    with pytest.raises(RuntimeError, match="Sentiment model is not loaded"):
+        pipe.process_comment("Great service!")
+
+
+@pytest.mark.model
 def test_pipeline_process_batch():
     pipe = Pipeline()
     batch = [
         {"text": "Fantastic product and rapid delivery!", "platform": "twitter", "brand": "Amazon"},
         {"text": "App crashed and money was deducted twice!", "platform": "reddit", "brand": "PhonePe"},
-        {"text": "What is the update on order?", "platform": "facebook", "brand": "Flipkart"},
+        {"text": "Just downloaded the app update today.", "platform": "facebook", "brand": "Flipkart"},
         {"text": ""}  # empty comment should be safely skipped
     ]
     results = pipe.process_batch(batch)
     assert len(results) == 3
     assert results[0]["sentiment"] == "positive"
+    assert results[0]["complaint_cluster"] is None
     assert results[1]["sentiment"] == "negative"
     assert results[1]["complaint_cluster"] is not None
+    assert results[2]["sentiment"] == "neutral"
+    assert results[2]["complaint_cluster"] is None

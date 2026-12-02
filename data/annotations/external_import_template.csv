@@ -1,0 +1,3 @@
+raw_text,platform,brand,source_name,source_license,collection_date,feedback_domain,language
+"Example: Package arrived 4 days late and torn at the corner.",twitter,Amazon,Trustpilot Public Export,CC-BY-4.0 / Public Review,2026-12-02,delivery_feedback,en
+"Example: Refund still pending after 14 days despite ticket #12345.",reddit,Flipkart,Reddit Public Posts,Open Access,2026-12-02,payment_refund_complaint,en

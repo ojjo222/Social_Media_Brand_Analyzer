@@ -7,14 +7,22 @@ ENV/
 env.bak/
 venv.bak/
 
-# Models
-models/
+# Models (exclude large/duplicate weights, allow lightweight reproducible OOD reference)
+models/*
+!models/ood/
+!models/ood/**
 
-# Data
+# Data (exclude raw, processed, benchmark, demo fixtures, synthetic 200k corpus, private annotations)
 data/processed/
 data/raw/
 data/benchmark/
 data/demo/*.csv
+data/datasets/
+data/synthetic/distilbert_v2_200k/
+data/annotations/*.csv
+data/annotations/*.jsonl
+data/annotations/collection_manifest.json
+!data/annotations/external_import_template.csv
 
 # Python
 __pycache__/

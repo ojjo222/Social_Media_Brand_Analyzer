@@ -1,0 +1,122 @@
+{
+  "model": "models/distilbert/gfg_distilbert_sentiment_v2",
+  "evaluated_split": "data/benchmark/distilbert_v2/test.csv",
+  "n_samples": 7473,
+  "calibration_applied_in_production": false,
+  "independent_calibration_split_available": false,
+  "calibration_audit": {
+    "validation_csv_rows": 7473,
+    "validation_csv_usable_for_calibration": false,
+    "reason_validation_unusable": "validation.csv was used for checkpoint selection during DistilBERT training and has 16.95% near-duplicate overlap with train.csv.",
+    "test_csv_usable_for_calibration": false,
+    "reason_test_unusable": "Fitting temperature on test.csv would cause benchmark leakage.",
+    "inference_150k_has_labels": false,
+    "raw_batches_unexposed_cleaned_rows": 24,
+    "synthetic_200k_usable": false,
+    "reason_synthetic_unusable": "Remaining rows in synthetic_200k_comments.csv are LLM-generated synthetic comments, not real human calibration labels."
+  },
+  "uncalibrated_test_metrics": {
+    "ece": 0.037805,
+    "mce": 0.086617,
+    "accuracy": 0.852402,
+    "brier_score": 0.217699,
+    "nll": 0.404467,
+    "n_bins": 10,
+    "bins": [
+      {
+        "bin_lower": 0.0,
+        "bin_upper": 0.1,
+        "count": 0,
+        "fraction": 0.0,
+        "avg_confidence": null,
+        "empirical_accuracy": null,
+        "calibration_gap": null
+      },
+      {
+        "bin_lower": 0.1,
+        "bin_upper": 0.2,
+        "count": 0,
+        "fraction": 0.0,
+        "avg_confidence": null,
+        "empirical_accuracy": null,
+        "calibration_gap": null
+      },
+      {
+        "bin_lower": 0.2,
+        "bin_upper": 0.3,
+        "count": 0,
+        "fraction": 0.0,
+        "avg_confidence": null,
+        "empirical_accuracy": null,
+        "calibration_gap": null
+      },
+      {
+        "bin_lower": 0.3,
+        "bin_upper": 0.4,
+        "count": 32,
+        "fraction": 0.004282,
+        "avg_confidence": 0.378808,
+        "empirical_accuracy": 0.375,
+        "calibration_gap": 0.003808
+      },
+      {
+        "bin_lower": 0.4,
+        "bin_upper": 0.5,
+        "count": 189,
+        "fraction": 0.025291,
+        "avg_confidence": 0.46445,
+        "empirical_accuracy": 0.386243,
+        "calibration_gap": 0.078206
+      },
+      {
+        "bin_lower": 0.5,
+        "bin_upper": 0.6,
+        "count": 412,
+        "fraction": 0.055132,
+        "avg_confidence": 0.54945,
+        "empirical_accuracy": 0.524272,
+        "calibration_gap": 0.025178
+      },
+      {
+        "bin_lower": 0.6,
+        "bin_upper": 0.7,
+        "count": 448,
+        "fraction": 0.059949,
+        "avg_confidence": 0.653756,
+        "empirical_accuracy": 0.613839,
+        "calibration_gap": 0.039917
+      },
+      {
+        "bin_lower": 0.7,
+        "bin_upper": 0.8,
+        "count": 522,
+        "fraction": 0.069851,
+        "avg_confidence": 0.753284,
+        "empirical_accuracy": 0.666667,
+        "calibration_gap": 0.086617
+      },
+      {
+        "bin_lower": 0.8,
+        "bin_upper": 0.9,
+        "count": 784,
+        "fraction": 0.104911,
+        "avg_confidence": 0.854495,
+        "empirical_accuracy": 0.772959,
+        "calibration_gap": 0.081536
+      },
+      {
+        "bin_lower": 0.9,
+        "bin_upper": 1.0,
+        "count": 5086,
+        "fraction": 0.680583,
+        "avg_confidence": 0.977235,
+        "empirical_accuracy": 0.951632,
+        "calibration_gap": 0.025603
+      }
+    ],
+    "total_errors": 1103,
+    "errors_with_confidence_ge_0_90": 246,
+    "share_of_errors_with_confidence_ge_0_90": 0.223
+  },
+  "limitation": "No independent, genuinely real labelled calibration dataset exists locally in this repository. Per strict ML evaluation integrity, temperature scaling is implemented in src/sentiment/calibration.py (refusing validation/test leakage) but NOT fitted or deployed until a separate real labelled calibration split (e.g., 1,500-3,000 human-annotated comments) is collected."
+}

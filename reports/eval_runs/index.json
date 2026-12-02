@@ -1,0 +1,8 @@
+[
+  {
+    "run_version": "legacy_v2_vs_tfidf_sample500",
+    "timestamp_utc": "2026-12-02T07:39:02.419111+00:00",
+    "test_csv": "data/benchmark/distilbert_v2/test.csv",
+    "report_json": "reports/eval_runs\\legacy_v2_vs_tfidf_sample500\\comparison_report.json"
+  }
+]

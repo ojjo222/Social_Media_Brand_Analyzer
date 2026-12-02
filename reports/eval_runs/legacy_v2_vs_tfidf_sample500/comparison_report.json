@@ -1,0 +1,344 @@
+{
+  "run_version": "legacy_v2_vs_tfidf_sample500",
+  "timestamp_utc": "2026-12-02T07:39:02.419111+00:00",
+  "test_csv": "data/benchmark/distilbert_v2/test.csv",
+  "calibration_csv": null,
+  "sarcasm_csv": "data/benchmark/adversarial_eval.csv",
+  "evaluated_samples": 500,
+  "distilbert": {
+    "model": "DistilBertSentimentAnalyzer:v2",
+    "accuracy": 0.856,
+    "macro_f1": 0.8557,
+    "weighted_f1": 0.8559,
+    "confusion_matrix": [
+      [
+        146,
+        8,
+        8
+      ],
+      [
+        15,
+        134,
+        12
+      ],
+      [
+        9,
+        20,
+        148
+      ]
+    ],
+    "classification_report": {
+      "negative": {
+        "precision": 0.8588235294117647,
+        "recall": 0.9012345679012346,
+        "f1-score": 0.8795180722891566,
+        "support": 162.0
+      },
+      "neutral": {
+        "precision": 0.8271604938271605,
+        "recall": 0.8322981366459627,
+        "f1-score": 0.8297213622291022,
+        "support": 161.0
+      },
+      "positive": {
+        "precision": 0.8809523809523809,
+        "recall": 0.8361581920903954,
+        "f1-score": 0.8579710144927536,
+        "support": 177.0
+      },
+      "accuracy": 0.856,
+      "macro avg": {
+        "precision": 0.8556454680637687,
+        "recall": 0.8565636322125308,
+        "f1-score": 0.8557368163370042,
+        "support": 500.0
+      },
+      "weighted avg": {
+        "precision": 0.8564616453989004,
+        "recall": 0.856,
+        "f1-score": 0.8558558731898924,
+        "support": 500.0
+      }
+    },
+    "calibration": {
+      "ece": 0.043414,
+      "mce": 0.167146,
+      "accuracy": 0.856,
+      "brier_score": 0.21164,
+      "nll": 0.378746,
+      "n_bins": 10,
+      "bins": [
+        {
+          "bin_lower": 0.0,
+          "bin_upper": 0.1,
+          "count": 0,
+          "fraction": 0.0,
+          "avg_confidence": null,
+          "empirical_accuracy": null,
+          "calibration_gap": null
+        },
+        {
+          "bin_lower": 0.1,
+          "bin_upper": 0.2,
+          "count": 0,
+          "fraction": 0.0,
+          "avg_confidence": null,
+          "empirical_accuracy": null,
+          "calibration_gap": null
+        },
+        {
+          "bin_lower": 0.2,
+          "bin_upper": 0.3,
+          "count": 0,
+          "fraction": 0.0,
+          "avg_confidence": null,
+          "empirical_accuracy": null,
+          "calibration_gap": null
+        },
+        {
+          "bin_lower": 0.3,
+          "bin_upper": 0.4,
+          "count": 3,
+          "fraction": 0.006,
+          "avg_confidence": 0.386325,
+          "empirical_accuracy": 0.333333,
+          "calibration_gap": 0.052992
+        },
+        {
+          "bin_lower": 0.4,
+          "bin_upper": 0.5,
+          "count": 10,
+          "fraction": 0.02,
+          "avg_confidence": 0.467146,
+          "empirical_accuracy": 0.3,
+          "calibration_gap": 0.167146
+        },
+        {
+          "bin_lower": 0.5,
+          "bin_upper": 0.6,
+          "count": 23,
+          "fraction": 0.046,
+          "avg_confidence": 0.554225,
+          "empirical_accuracy": 0.652174,
+          "calibration_gap": 0.097949
+        },
+        {
+          "bin_lower": 0.6,
+          "bin_upper": 0.7,
+          "count": 33,
+          "fraction": 0.066,
+          "avg_confidence": 0.651074,
+          "empirical_accuracy": 0.545455,
+          "calibration_gap": 0.105619
+        },
+        {
+          "bin_lower": 0.7,
+          "bin_upper": 0.8,
+          "count": 37,
+          "fraction": 0.074,
+          "avg_confidence": 0.752982,
+          "empirical_accuracy": 0.675676,
+          "calibration_gap": 0.077306
+        },
+        {
+          "bin_lower": 0.8,
+          "bin_upper": 0.9,
+          "count": 55,
+          "fraction": 0.11,
+          "avg_confidence": 0.850148,
+          "empirical_accuracy": 0.763636,
+          "calibration_gap": 0.086511
+        },
+        {
+          "bin_lower": 0.9,
+          "bin_upper": 1.0,
+          "count": 339,
+          "fraction": 0.678,
+          "avg_confidence": 0.974985,
+          "empirical_accuracy": 0.955752,
+          "calibration_gap": 0.019233
+        }
+      ]
+    }
+  },
+  "tfidf_baseline": {
+    "model": "SentimentAnalyzer:tfidf_demo_only",
+    "accuracy": 0.384,
+    "macro_f1": 0.3591,
+    "weighted_f1": 0.3614,
+    "confusion_matrix": [
+      [
+        105,
+        29,
+        28
+      ],
+      [
+        108,
+        24,
+        29
+      ],
+      [
+        92,
+        22,
+        63
+      ]
+    ],
+    "classification_report": {
+      "negative": {
+        "precision": 0.3442622950819672,
+        "recall": 0.6481481481481481,
+        "f1-score": 0.44967880085653106,
+        "support": 162.0
+      },
+      "neutral": {
+        "precision": 0.32,
+        "recall": 0.14906832298136646,
+        "f1-score": 0.2033898305084746,
+        "support": 161.0
+      },
+      "positive": {
+        "precision": 0.525,
+        "recall": 0.3559322033898305,
+        "f1-score": 0.42424242424242425,
+        "support": 177.0
+      },
+      "accuracy": 0.384,
+      "macro avg": {
+        "precision": 0.3964207650273224,
+        "recall": 0.3843828915064484,
+        "f1-score": 0.35910368520247665,
+        "support": 500.0
+      },
+      "weighted avg": {
+        "precision": 0.4004309836065573,
+        "recall": 0.384,
+        "f1-score": 0.3613692750830631,
+        "support": 500.0
+      }
+    },
+    "calibration": {
+      "ece": 0.093365,
+      "mce": 0.235942,
+      "accuracy": 0.384,
+      "brier_score": 0.664214,
+      "nll": 1.093098,
+      "n_bins": 10,
+      "bins": [
+        {
+          "bin_lower": 0.0,
+          "bin_upper": 0.1,
+          "count": 0,
+          "fraction": 0.0,
+          "avg_confidence": null,
+          "empirical_accuracy": null,
+          "calibration_gap": null
+        },
+        {
+          "bin_lower": 0.1,
+          "bin_upper": 0.2,
+          "count": 0,
+          "fraction": 0.0,
+          "avg_confidence": null,
+          "empirical_accuracy": null,
+          "calibration_gap": null
+        },
+        {
+          "bin_lower": 0.2,
+          "bin_upper": 0.3,
+          "count": 0,
+          "fraction": 0.0,
+          "avg_confidence": null,
+          "empirical_accuracy": null,
+          "calibration_gap": null
+        },
+        {
+          "bin_lower": 0.3,
+          "bin_upper": 0.4,
+          "count": 27,
+          "fraction": 0.054,
+          "avg_confidence": 0.375505,
+          "empirical_accuracy": 0.37037,
+          "calibration_gap": 0.005135
+        },
+        {
+          "bin_lower": 0.4,
+          "bin_upper": 0.5,
+          "count": 344,
+          "fraction": 0.688,
+          "avg_confidence": 0.446449,
+          "empirical_accuracy": 0.348837,
+          "calibration_gap": 0.097611
+        },
+        {
+          "bin_lower": 0.5,
+          "bin_upper": 0.6,
+          "count": 97,
+          "fraction": 0.194,
+          "avg_confidence": 0.545058,
+          "empirical_accuracy": 0.453608,
+          "calibration_gap": 0.09145
+        },
+        {
+          "bin_lower": 0.6,
+          "bin_upper": 0.7,
+          "count": 29,
+          "fraction": 0.058,
+          "avg_confidence": 0.63404,
+          "empirical_accuracy": 0.517241,
+          "calibration_gap": 0.116798
+        },
+        {
+          "bin_lower": 0.7,
+          "bin_upper": 0.8,
+          "count": 3,
+          "fraction": 0.006,
+          "avg_confidence": 0.764058,
+          "empirical_accuracy": 1.0,
+          "calibration_gap": 0.235942
+        },
+        {
+          "bin_lower": 0.8,
+          "bin_upper": 0.9,
+          "count": 0,
+          "fraction": 0.0,
+          "avg_confidence": null,
+          "empirical_accuracy": null,
+          "calibration_gap": null
+        },
+        {
+          "bin_lower": 0.9,
+          "bin_upper": 1.0,
+          "count": 0,
+          "fraction": 0.0,
+          "avg_confidence": null,
+          "empirical_accuracy": null,
+          "calibration_gap": null
+        }
+      ]
+    }
+  },
+  "sarcasm": {
+    "evaluated": true,
+    "source": "data/benchmark/adversarial_eval.csv",
+    "count": 35,
+    "distilbert_accuracy": 0.5143,
+    "tfidf_accuracy": 0.5143
+  },
+  "clustering": {
+    "evaluated": true,
+    "method": "embedding_kmeans",
+    "negative_count": 162,
+    "uncertain_unassigned_count": 131,
+    "uncertain_rate": 0.8086,
+    "predicted_category_counts": {
+      "Uncategorized / Low Confidence": 131,
+      "Customer Support": 3,
+      "Refund Issues": 2,
+      "App & Technical Bugs": 17,
+      "Delivery Problems": 5,
+      "Product Quality": 3,
+      "Billing & Overcharging": 1
+    },
+    "silhouette_assigned_only": -0.0065
+  }
+}

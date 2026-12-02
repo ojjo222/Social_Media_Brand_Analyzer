@@ -1,15 +1,23 @@
-from .loader import (
-    load_comments,
-    load_comments_from_string,
-    load_comments_from_dicts,
-    save_comments,
-    get_data_summary
+from src.data.schemas import (
+    ADJUDICATION_STATUSES,
+    ANNOTATION_CONFIDENCE_LEVELS,
+    CANONICAL_COMPLAINT_CATEGORIES,
+    FEEDBACK_DOMAINS,
+    PROVENANCE_CLASSES,
+    SENTIMENT_ANNOTATION_LABELS,
+    AnnotatedCommentRecord,
+    CollectedCommentRecord,
+    DatasetSplitManifest,
 )
 
 __all__ = [
-    "load_comments",
-    "load_comments_from_string",
-    "load_comments_from_dicts",
-    "save_comments",
-    "get_data_summary"
+    "CANONICAL_COMPLAINT_CATEGORIES",
+    "FEEDBACK_DOMAINS",
+    "PROVENANCE_CLASSES",
+    "SENTIMENT_ANNOTATION_LABELS",
+    "ANNOTATION_CONFIDENCE_LEVELS",
+    "ADJUDICATION_STATUSES",
+    "CollectedCommentRecord",
+    "AnnotatedCommentRecord",
+    "DatasetSplitManifest",
 ]

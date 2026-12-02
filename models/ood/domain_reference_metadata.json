@@ -1,0 +1,13 @@
+{
+  "source_split": "data/benchmark/distilbert_v2/train.csv",
+  "split_leakage_note": "Strictly built from train.csv only; validation.csv and test.csv were NOT touched.",
+  "sample_size": 4230,
+  "n_prototypes": 48,
+  "embedding_model": "all-MiniLM-L6-v2",
+  "train_max_proto_sim_quantiles": {
+    "q01": 0.2393,
+    "q05": 0.314,
+    "q10": 0.3475,
+    "q50": 0.5151
+  }
+}

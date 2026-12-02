@@ -1,0 +1,149 @@
+{
+  "description": "Canonical schema for human-annotated sentiment & complaint records.",
+  "properties": {
+    "annotation_id": {
+      "minLength": 1,
+      "title": "Annotation Id",
+      "type": "string"
+    },
+    "comment_id": {
+      "minLength": 1,
+      "title": "Comment Id",
+      "type": "string"
+    },
+    "raw_text": {
+      "minLength": 1,
+      "title": "Raw Text",
+      "type": "string"
+    },
+    "platform": {
+      "default": "unknown",
+      "title": "Platform",
+      "type": "string"
+    },
+    "brand": {
+      "default": "unknown",
+      "title": "Brand",
+      "type": "string"
+    },
+    "source_name": {
+      "default": "unknown",
+      "title": "Source Name",
+      "type": "string"
+    },
+    "language": {
+      "default": "en",
+      "minLength": 2,
+      "title": "Language",
+      "type": "string"
+    },
+    "sentiment_label": {
+      "enum": [
+        "positive",
+        "negative",
+        "neutral",
+        "ambiguous"
+      ],
+      "title": "Sentiment Label",
+      "type": "string"
+    },
+    "complaint_category": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Complaint Category"
+    },
+    "is_sarcastic_or_ironic": {
+      "default": false,
+      "title": "Is Sarcastic Or Ironic",
+      "type": "boolean"
+    },
+    "annotator_id": {
+      "minLength": 1,
+      "title": "Annotator Id",
+      "type": "string"
+    },
+    "annotation_confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "Annotation Confidence",
+      "type": "string"
+    },
+    "adjudication_status": {
+      "enum": [
+        "pending",
+        "agreed",
+        "needs_expert_review",
+        "adjudicated"
+      ],
+      "title": "Adjudication Status",
+      "type": "string"
+    },
+    "adjudicated_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Adjudicated By"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    },
+    "annotated_at": {
+      "title": "Annotated At",
+      "type": "string"
+    },
+    "provenance_class": {
+      "const": "human_labelled_real",
+      "default": "human_labelled_real",
+      "title": "Provenance Class",
+      "type": "string"
+    },
+    "duplicate_family_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duplicate Family Id"
+    }
+  },
+  "required": [
+    "annotation_id",
+    "comment_id",
+    "raw_text",
+    "sentiment_label",
+    "annotator_id",
+    "annotation_confidence",
+    "adjudication_status"
+  ],
+  "title": "AnnotatedCommentRecord",
+  "type": "object"
+}

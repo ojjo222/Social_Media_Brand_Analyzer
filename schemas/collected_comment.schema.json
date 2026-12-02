@@ -1,0 +1,115 @@
+{
+  "description": "Canonical schema for ingested public customer feedback prior to human annotation.",
+  "properties": {
+    "comment_id": {
+      "minLength": 1,
+      "title": "Comment Id",
+      "type": "string"
+    },
+    "raw_text": {
+      "minLength": 1,
+      "title": "Raw Text",
+      "type": "string"
+    },
+    "cleaned_text_norm": {
+      "minLength": 1,
+      "title": "Cleaned Text Norm",
+      "type": "string"
+    },
+    "feedback_domain": {
+      "enum": [
+        "brand_product_complaint",
+        "customer_support_feedback",
+        "delivery_feedback",
+        "application_review",
+        "payment_refund_complaint",
+        "general_product_review"
+      ],
+      "title": "Feedback Domain",
+      "type": "string"
+    },
+    "source_name": {
+      "minLength": 1,
+      "title": "Source Name",
+      "type": "string"
+    },
+    "source_license": {
+      "minLength": 1,
+      "title": "Source License",
+      "type": "string"
+    },
+    "source_url_or_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Url Or Ref"
+    },
+    "platform": {
+      "minLength": 1,
+      "title": "Platform",
+      "type": "string"
+    },
+    "brand": {
+      "default": "unknown",
+      "minLength": 1,
+      "title": "Brand",
+      "type": "string"
+    },
+    "collection_date": {
+      "title": "Collection Date",
+      "type": "string"
+    },
+    "provenance_class": {
+      "enum": [
+        "human_labelled_real",
+        "real_public_unlabelled",
+        "llm_generated_synthetic",
+        "rule_generated_synthetic",
+        "unverified_or_unknown"
+      ],
+      "title": "Provenance Class",
+      "type": "string"
+    },
+    "language": {
+      "default": "en",
+      "minLength": 2,
+      "title": "Language",
+      "type": "string"
+    },
+    "pii_scrubbed": {
+      "default": true,
+      "title": "Pii Scrubbed",
+      "type": "boolean"
+    },
+    "duplicate_family_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duplicate Family Id"
+    }
+  },
+  "required": [
+    "comment_id",
+    "raw_text",
+    "cleaned_text_norm",
+    "feedback_domain",
+    "source_name",
+    "source_license",
+    "platform",
+    "provenance_class"
+  ],
+  "title": "CollectedCommentRecord",
+  "type": "object"
+}
